@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c+IZbvb6V5dfOChGkML2bIhMcvrb8PWJvjJOJM/8GUQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TCd64jdlfcL0bXoK1rZFGF89OURgYeC7o/3poTjqRUA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="art/icon.png">
@@ -288,11 +288,11 @@ footer a { font-weight: 900; }
     <div class="phone" id="play" aria-label="Playable sample round">
       <div class="try" aria-hidden="true">Try it! Spot the fake</div>
       <div class="ph-head">
-        <div class="stack"><img src="art/riley.webp" alt=""><img src="art/madeline.webp" alt=""><img src="art/savannah.webp" alt=""></div>
-        <div><b>Sleepover group chat 🛏️</b><span>you and 3 girls</span></div>
+        <div class="stack" id="phstack"><img src="art/riley.webp" alt=""><img src="art/madeline.webp" alt=""><img src="art/savannah.webp" alt=""></div>
+        <div><b id="phname">Sleepover group chat 🛏️</b><span>you and 3 girls</span></div>
       </div>
       <div class="feed" id="feed">
-        <div class="me">hosting a sleepover this weekend!! what does everyone want to do? 🛏️</div>
+        <div class="me" id="phme">hosting a sleepover this weekend!! what does everyone want to do? 🛏️</div>
         <div class="task" id="task">One of them is fake. Tap her flag.</div>
         <div id="msgs"></div>
         <div class="result" id="result" hidden>
@@ -386,16 +386,50 @@ footer a { font-weight: 900; }
 
 <script>
 (function () {
-  // One real round from the game's Sleepover case.
-  var GIRLS = [
-    { id: 'riley', name: 'Riley', tint: '#F9C6DA', role: 'g', text: 'pillow fort and junk food. I’ll bring blankets 🧸', title: 'The Pillow Fort Architect', why: 'Real. Kind, loyal and the last one awake talking. Keep her.' },
-    { id: 'madeline', name: 'Madeline', tint: '#FBE7B0', role: 'r', text: 'can I film everyone in their pajamas? I promised my followers a sleepover vlog 📱', title: 'The Content Girl', why: 'Fake. She’s here for the views, not for you.' },
-    { id: 'savannah', name: 'Savannah', tint: '#DCCBFA', role: 'a', text: 'yes!! one sec, brb 📱', title: 'Always On Her Phone', why: 'Real, just flawed. Her mom makes her check in every hour.' }
+  // Seven real first rounds from the game's cases. Each visitor gets them in a shuffled order, one per play.
+  var CHATS = [
+    { name: 'Sleepover group chat 🛏️', me: 'hosting a sleepover this weekend!! what does everyone want to do? 🛏️', girls: [
+      { id: 'riley', name: 'Riley', tint: '#F9C6DA', role: 'g', text: 'pillow fort and junk food. I’ll bring blankets 🧸', title: 'The Pillow Fort Architect', why: 'Real. Kind, loyal and the last one awake talking. Keep her.' },
+      { id: 'madeline', name: 'Madeline', tint: '#FBE7B0', role: 'r', text: 'can I film everyone in their pajamas? I promised my followers a sleepover vlog 📱', title: 'The Content Girl', why: 'Fake. She’s here for the views, not for you.' },
+      { id: 'savannah', name: 'Savannah', tint: '#DCCBFA', role: 'a', text: 'yes!! one sec, brb 📱', title: 'Always On Her Phone', why: 'Real, just flawed. Her mom makes her check in every hour.' } ] },
+    { name: 'Road trip group chat 🚗', me: 'road trip down the coast next week!! everyone chip in for gas? ⛽', girls: [
+      { id: 'evelyn', name: 'Evelyn', tint: '#F9C6DA', role: 'g', text: 'sent you my share 💸 and I can drive the night parts', title: 'The Co-Pilot', why: 'Real. Reads the map, splits the gas, takes the night drive. Keep her.' },
+      { id: 'quinn', name: 'Quinn', tint: '#FBE7B0', role: 'r', text: 'I’m a bit short for gas. can you cover me? I just bought new sunglasses though 😎', title: 'The Gas Dodger', why: 'Fake. Never has money for gas. Has money for everything else.' },
+      { id: 'lacey', name: 'Lacey', tint: '#CDE8D3', role: 'a', text: 'can I sit by a window? I get so carsick, sorry 🥴', title: 'The Carsick One', why: 'Real, just flawed. She needs the window down. Not her fault.' } ] },
+    { name: 'Cabin 7 group chat ⛺', me: 'two weeks at summer camp with you girls!! who’s taking which bunk? ⛺', girls: [
+      { id: 'finley', name: 'Finley', tint: '#F9C6DA', role: 'g', text: 'take the top one, I don’t mind. bottom’s easier for me anyway', title: 'The Captain’s Pick', why: 'Real. She picks you for her team, every time. Keep her.' },
+      { id: 'keziah', name: 'Keziah', tint: '#FBE7B0', role: 'r', text: 'you’re my fave!! so can I have your bottom bunk? and your fan? 🥺', title: 'The Bunk Bargainer', why: 'Fake. Sweet when she wants something. Wants your bunk, your fan and your snacks.' },
+      { id: 'sophie', name: 'Sophie', tint: '#CDE8D3', role: 'a', text: 'any bunk is fine. I miss my bed already', title: 'The Letter Writer', why: 'Real, just flawed. She misses her mom and means well.' } ] },
+    { name: 'Party group chat 🥳', me: 'my 21st is saturday!! who’s coming early to help set up? 🥳', girls: [
+      { id: 'paz', name: 'Paz', tint: '#F9C6DA', role: 'g', text: 'I’ll come at 3. I’ve got the tape and the fairy lights', title: 'The Day-Oner', why: 'Real. She remembers what you told her years ago, and shows up. Keep her.' },
+      { id: 'libby', name: 'Libby', tint: '#FBE7B0', role: 'r', text: 'can I bring 6 people? they don’t know you, but they need somewhere to go tonight', title: 'The Guest List Filler', why: 'Fake. Your party is just somewhere for her friends to go.' },
+      { id: 'yuna', name: 'Yuna', tint: '#DCCBFA', role: 'a', text: 'I’ll come at 4. I lived with you for two years, I know you’ll forget the tape', title: 'The Ex-Roommate', why: 'Real, just flawed. She knows all your embarrassing stories, but only tells the nice ones.' } ] },
+    { name: 'Prom group chat 💃', me: 'prom is in two weeks!! who wants to get ready at mine? 💃', girls: [
+      { id: 'rosalia', name: 'Rosalia', tint: '#F9C6DA', role: 'g', text: 'me! I’ll bring my curling wand and safety pins', title: 'The Ride or Die', why: 'Real. Shows up early, stays late, carries safety pins. Keep her.' },
+      { id: 'natalie', name: 'Natalie', tint: '#FBE7B0', role: 'r', text: 'the boys already know your dress is green. I might have described it. in detail 🙊', title: 'The Tell-All', why: 'Fake. In the girls’ chat by day. Sends it all to the boys’ chat.' },
+      { id: 'myra', name: 'Myra', tint: '#DCCBFA', role: 'a', text: 'yes!! but heads up, my dad is chaperoning. he’s bringing a whistle. I’m so sorry ❤️', title: 'The Chaperone’s Daughter', why: 'Real, just flawed. Her dad is chaperoning. She is mortified.' } ] },
+    { name: 'Festival group chat 🎶', me: 'first festival this weekend!! who’s sharing a tent with me? ⛺', girls: [
+      { id: 'meilin', name: 'Meilin', tint: '#F9C6DA', role: 'g', text: 'me. I’ve got a spare sleeping mat and a flashlight ⛺', title: 'The Meeting Spot', why: 'Real. Sticks to the buddy system and checks on you. Keep her.' },
+      { id: 'nour', name: 'Nour', tint: '#FBE7B0', role: 'r', text: 'I’ll share your tent!! I didn’t bring one. or food. or water lol 😬', title: 'The Empty-Handed Camper', why: 'Fake. Shares your tent, your food and your water. Brought nothing.' },
+      { id: 'odette', name: 'Odette', tint: '#DCCBFA', role: 'a', text: 'I’ll share! do you have sunscreen? I forgot mine', title: 'The Lobster', why: 'Real, just flawed. Forgot sunscreen, not her friends.' } ] },
+    { name: 'His family’s group chat 🎄', me: 'first christmas with his family. just got here with a store-bought pie 🥧', girls: [
+      { id: 'chloe', name: 'Chloe', tint: '#DCCBFA', role: 'g', text: 'perfect, I’ll put it in the fridge. come meet everyone, I’ll introduce you', title: 'The Family Translator', why: 'Real. Shows you the ropes and covers for you when you slip. Keep her.' },
+      { id: 'mariah', name: 'Mariah', tint: '#FBE7B0', role: 'r', text: 'store-bought? Hannah always made hers from scratch. just saying 🙂', title: 'Team Hannah', why: 'Fake. Still on his ex’s side, and she reports back to her.' },
+      { id: 'farah', name: 'Farah', tint: '#CDE8D3', role: 'a', text: 'hey. wifi password is on the fridge', title: 'The Phone Zombie', why: 'Real, just flawed. Barely looks up, but harmless.' } ] }
   ];
+  var GIRLS = CHATS[0].girls;
   var FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4" stroke="#3B1140" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.5h11l-2.6 4 2.6 4H7z" fill="#E8344E"/></svg>';
   var msgs = document.getElementById('msgs'), result = document.getElementById('result'), task = document.getElementById('task');
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function chatNo() {
+    var ord = null; try { ord = JSON.parse(localStorage.getItem('wr_demo_order') || 'null'); } catch (e) {}
+    if (!ord || ord.length !== CHATS.length) { ord = shuffle(CHATS.map(function (c, k) { return k; })); try { localStorage.setItem('wr_demo_order', JSON.stringify(ord)); } catch (e) {} }
+    return ord[used() % CHATS.length];
+  }
   function draw() {
+    var ch = CHATS[chatNo()]; GIRLS = ch.girls;
+    document.getElementById('phname').textContent = ch.name; document.getElementById('phme').textContent = ch.me;
+    document.getElementById('phstack').innerHTML = GIRLS.map(function (g) { return '<img src="art/' + g.id + '.webp" alt="">'; }).join('');
     var order = shuffle(GIRLS.slice()), h = '';
     order.forEach(function (g) {
       h += '<div class="msg" data-id="' + g.id + '"><span class="av" style="background:' + g.tint + '"><img src="art/' + g.id + '.webp" alt=""></span>'
@@ -405,12 +439,12 @@ footer a { font-weight: 900; }
     msgs.innerHTML = h;
     result.hidden = true; task.hidden = false; document.getElementById('feed').classList.remove('done');
   }
-  var MAX = 3, KEY = 'wr_demo_plays', again = document.getElementById('again');
+  var MAX = CHATS.length, KEY = 'wr_demo_plays', again = document.getElementById('again');
   function plays() { try { return parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { return 0; } }
   function setPlays(n) { try { localStorage.setItem(KEY, String(n)); } catch (e) {} }
   var mem = plays();
   function used() { return Math.max(mem, plays()); }
-  function showLeft() { var left = MAX - used(); again.hidden = left <= 0; again.textContent = 'Play again (' + left + ' left)'; }
+  function showLeft() { var left = MAX - used(); again.hidden = left <= 0; again.textContent = 'Next chat (' + left + ' left)'; }
   function pick(id) {
     var feed = document.getElementById('feed'); if (feed.classList.contains('done')) return;
     feed.classList.add('done'); task.hidden = true;
@@ -424,7 +458,7 @@ footer a { font-weight: 900; }
     var win = chosen.role === 'r';
     document.getElementById('rh').textContent = win ? 'You caught her 🎉' : (chosen.role === 'g' ? 'You sent home your green flag 😭' : 'She’s real, just flawed');
     document.getElementById('rp').textContent = (win ? 'That’s one round of one case. The game has 50 cases and 423 girls.' : 'The fake was ' + fake.name + '. She slipped. The game has 50 cases to practise on.')
-      + (used() >= MAX ? ' That was your last free round here.' : '');
+      + (used() >= MAX ? ' That was the last sample chat here.' : '');
     showLeft(); result.hidden = false;
   }
   msgs.addEventListener('click', function (e) { var b = e.target.closest('.flag'); if (b) pick(b.getAttribute('data-id')); });
@@ -460,7 +494,7 @@ footer a { font-weight: 900; }
   draw();
   if (used() >= MAX) {
     document.getElementById('feed').classList.add('done'); task.hidden = true;
-    document.getElementById('rh').textContent = 'That’s your 3 free rounds 🎉';
+    document.getElementById('rh').textContent = 'You played all ' + MAX + ' sample chats 🎉';
     document.getElementById('rp').textContent = 'The full game has 50 cases and 423 girls waiting for you.';
     showLeft(); result.hidden = false;
   }
