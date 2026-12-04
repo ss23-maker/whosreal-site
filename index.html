@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G1AWXE0rHoqMxYhQIKjgRIZR3xfgHjbZLD4Pls+c9KM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gim50jYTAgI8NIbVW3PKiDctKn8S0tG6VfnHAkpBTpE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="art/icon.png">
@@ -484,12 +484,12 @@ footer a { font-weight: 900; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.target.id === 'getit') past = !e.isIntersecting && e.boundingClientRect.top < 0;
-        else if (e.target.id === 'result') onResult = e.isIntersecting;
+        else if (e.target.id === 'play') onResult = e.isIntersecting; /* the bar stays out of the way while the demo chat is on screen */
         else nearEnd = e.isIntersecting;
       });
       bar.classList.toggle('on', past && !nearEnd && !onResult);
     });
-    io.observe(document.getElementById('getit')); io.observe(document.getElementById('get')); io.observe(result);
+    io.observe(document.getElementById('getit')); io.observe(document.getElementById('get')); io.observe(document.getElementById('play'));
   }
   draw();
   if (used() >= MAX) {
