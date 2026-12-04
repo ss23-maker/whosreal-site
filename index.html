@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TCd64jdlfcL0bXoK1rZFGF89OURgYeC7o/3poTjqRUA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G1AWXE0rHoqMxYhQIKjgRIZR3xfgHjbZLD4Pls+c9KM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="art/icon.png">
@@ -386,7 +386,7 @@ footer a { font-weight: 900; }
 
 <script>
 (function () {
-  // Seven real first rounds from the game's cases. Each visitor gets them in a shuffled order, one per play.
+  // Seven real first rounds from the game's cases. Each visitor gets 3 of them, picked at random, one per play.
   var CHATS = [
     { name: 'Sleepover group chat 🛏️', me: 'hosting a sleepover this weekend!! what does everyone want to do? 🛏️', girls: [
       { id: 'riley', name: 'Riley', tint: '#F9C6DA', role: 'g', text: 'pillow fort and junk food. I’ll bring blankets 🧸', title: 'The Pillow Fort Architect', why: 'Real. Kind, loyal and the last one awake talking. Keep her.' },
@@ -439,12 +439,12 @@ footer a { font-weight: 900; }
     msgs.innerHTML = h;
     result.hidden = true; task.hidden = false; document.getElementById('feed').classList.remove('done');
   }
-  var MAX = CHATS.length, KEY = 'wr_demo_plays', again = document.getElementById('again');
+  var MAX = 3, KEY = 'wr_demo_plays', again = document.getElementById('again');
   function plays() { try { return parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { return 0; } }
   function setPlays(n) { try { localStorage.setItem(KEY, String(n)); } catch (e) {} }
   var mem = plays();
   function used() { return Math.max(mem, plays()); }
-  function showLeft() { var left = MAX - used(); again.hidden = left <= 0; again.textContent = 'Next chat (' + left + ' left)'; }
+  function showLeft() { var left = MAX - used(); again.hidden = left <= 0; again.textContent = 'Play again (' + left + ' left)'; }
   function pick(id) {
     var feed = document.getElementById('feed'); if (feed.classList.contains('done')) return;
     feed.classList.add('done'); task.hidden = true;
@@ -458,7 +458,7 @@ footer a { font-weight: 900; }
     var win = chosen.role === 'r';
     document.getElementById('rh').textContent = win ? 'You caught her 🎉' : (chosen.role === 'g' ? 'You sent home your green flag 😭' : 'She’s real, just flawed');
     document.getElementById('rp').textContent = (win ? 'That’s one round of one case. The game has 50 cases and 423 girls.' : 'The fake was ' + fake.name + '. She slipped. The game has 50 cases to practise on.')
-      + (used() >= MAX ? ' That was the last sample chat here.' : '');
+      + (used() >= MAX ? ' That was your last free round here.' : '');
     showLeft(); result.hidden = false;
   }
   msgs.addEventListener('click', function (e) { var b = e.target.closest('.flag'); if (b) pick(b.getAttribute('data-id')); });
@@ -494,7 +494,7 @@ footer a { font-weight: 900; }
   draw();
   if (used() >= MAX) {
     document.getElementById('feed').classList.add('done'); task.hidden = true;
-    document.getElementById('rh').textContent = 'You played all ' + MAX + ' sample chats 🎉';
+    document.getElementById('rh').textContent = 'That’s your 3 free rounds 🎉';
     document.getElementById('rp').textContent = 'The full game has 50 cases and 423 girls waiting for you.';
     showLeft(); result.hidden = false;
   }
