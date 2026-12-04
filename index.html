@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qk+RxFw0pdGgZtNuS2RQG5mFNlIULyHNEcUdTa+4Ny4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NJuUWted+ejIn+DSZfNLRduYMx9RTESUR2HqruDKVQ4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="art/icon.png">
 <title>Who's Real? Spot the fake friend in the group chat</title>
-<meta name="description" content="Read the group chat. Send the fakes home. Find the friend who's really real. A free game for Android.">
+<meta name="description" content="Read the group chat. Send the fakes home. Find the friend who's really real. A free game for iPhone and Android.">
 <meta property="og:title" content="Who's Real?">
 <meta property="og:description" content="Eliminate the red flags. Find the green flag.">
 <meta property="og:type" content="website">
@@ -66,6 +66,15 @@ a { color: inherit; }
 .cta .ea { font-size: 0.8em; }
 .cta.ghost { color: var(--ink); text-shadow: none; background: var(--card); box-shadow: 0 5px 0 var(--hard); }
 .note { font-size: 14px; font-weight: 700; color: var(--muted); }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta.store { gap: 10px; padding: 0 20px 0 16px; }
+.cta.store .ctx { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+.cta.store .ea { font-family: var(--body, inherit); font-weight: 800; font-size: 12px; letter-spacing: 0.2px; }
+.cta.store .j { font-size: 22px; }
+.cta .si { width: 26px; height: 26px; flex: none; }
+.cta.ios { background: linear-gradient(#4A1650, #2A0A30); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.18), 0 5px 0 #14041A; text-shadow: none; }
+.cta.ios:active { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.18), 0 1px 0 #14041A; }
+.last .stores { justify-content: center; }
 
 /* hero */
 .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; padding-block: 28px 56px; }
@@ -212,7 +221,8 @@ footer a { font-weight: 900; }
   .hero, .cast, .show { grid-template-columns: 1fr; }
   .hero { padding-block: 50px 44px; gap: 30px; }
   .hero .sub { margin-top: 26px; font-size: 16px; }
-  .hero .acts { margin-top: 30px; flex-wrap: nowrap; gap: 12px; justify-content: center; }
+  .hero .acts { margin-top: 30px; flex-direction: column; gap: 12px; justify-content: center; }
+  .stores { justify-content: center; }
   .hero .acts .note { min-width: 0; font-size: 12.5px; line-height: 1.4; }
   .phone { transform: none; }
   .phone { margin-top: 30px; }
@@ -263,8 +273,8 @@ footer a { font-weight: 900; }
       <div class="hfaces" aria-hidden="true"><div class="hrow back"><span><img src="art/aaliyah.webp" alt=""></span><span><img src="art/juliana.webp" alt=""></span><span><img src="art/paisley.webp" alt=""></span></div><div class="hrow front"><span><img src="art/yuna.webp" alt=""><i><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="#3B1140" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.5h11l-2.6 4 2.6 4H7z" fill="#E8344E"/></svg></i></span><span><img src="art/gigi.webp" alt=""><i><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="#3B1140" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.5h11l-2.6 4 2.6 4H7z" fill="#2BC48A"/></svg></i></span></div></div>
       <p class="sub">Read the group chat. Send the fakes home. Keep the friends who are really real.</p>
       <div class="acts">
-        <a class="cta" id="getit" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer"><span class="ctx"><span class="ea">Get it on</span> <span class="j">Google Play</span></span></a>
-        <span class="note">Free on Android 🎮</span>
+        <div class="stores"><a class="cta store ios" id="getit" href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg><span class="ctx"><span class="ea">Download on the</span><span class="j">App Store</span></span></a><a class="cta store" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l9.2-9.6-9.2-9.6Zm10.6 8.2 2.7-2.8L6.6 1.5c-.4-.2-.8-.3-1.1-.2l9.7 9.3Zm0 2.8-9.7 9.3c.3.1.7 0 1.1-.2l11.3-6.3-2.7-2.8Zm3.9-4.9-2.9 3 .1.1 2.8 2.9 3.1-1.7c.9-.5.9-1.8 0-2.3l-3.1-2Z"/></svg><span class="ctx"><span class="ea">Get it on</span><span class="j">Google Play</span></span></a></div>
+        <span class="note">Free on iPhone and Android 🎮</span>
       </div>
     </div>
 
@@ -281,8 +291,8 @@ footer a { font-weight: 900; }
         <div class="result" id="result" hidden>
           <h3 id="rh"></h3>
           <p id="rp"></p>
-          <div class="row"><a class="cta" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer">Get all 50 cases</a><button class="linkbtn" id="again" type="button">Play again</button></div>
-          <p class="dm">Free on Google Play 🎮</p>
+          <div class="row"><a class="cta" data-store href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">Get all 50 cases</a><button class="linkbtn" id="again" type="button">Play again</button></div>
+          <p class="dm">Free on the App Store and Google Play 🎮</p>
           <button class="sharebtn" id="share" type="button">💌 Send to the friend who’s always the fake</button>
         </div>
       </div>
@@ -345,21 +355,20 @@ footer a { font-weight: 900; }
     <div class="faq">
       <details><summary>Is it free?</summary><p>Yes. All 50 cases are free: up to 3 new cases a day plus the daily case, and a short ad unlocks more. Case packs, No Ads and Unlimited are optional extras.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Just open it and play. Your progress stays on your phone.</p></details>
-      <details><summary>Where do I get it?</summary><p>It’s free on Google Play. Tap Get it on Google Play or search “Who’s Real?” in the Play Store.</p></details>
-      <details><summary>Is it on iPhone?</summary><p>Not yet, Android comes first. Follow <a href="https://www.instagram.com/whosreal.game/" target="_blank" rel="noopener noreferrer">@whosreal.game</a> to hear when it lands.</p></details>
+      <details><summary>Where do I get it?</summary><p>It’s free on the <a href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer">Google Play</a>. Or search “Who’s Real?” in either store.</p></details>
+      <details><summary>Is it on iPhone?</summary><p>Yes! It’s out now on the <a href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">App Store</a>, free, same as Android.</p></details>
       <details><summary>Are there ads?</summary><p>A few, mostly ones you choose to watch for a bonus. No Ads turns off the in-between ones, and Unlimited turns them all off.</p></details>
     </div>
   </section>
 
   <section class="wrap last" id="get" aria-labelledby="lastcall">
     <h2 id="lastcall">Your group chat won’t read itself.</h2>
-    <a class="cta" id="getit2" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer"><span class="ctx"><span class="ea">Get it on</span> <span class="j">Google Play</span></span></a>
-    <p class="note">Free on Android. No account needed 💌</p>
-    <p class="iph">On iPhone? <a href="https://www.instagram.com/whosreal.game/" target="_blank" rel="noopener noreferrer">Follow @whosreal.game</a> for launch news</p>
+    <div class="stores"><a class="cta store ios" id="getit2" href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg><span class="ctx"><span class="ea">Download on the</span><span class="j">App Store</span></span></a><a class="cta store" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l9.2-9.6-9.2-9.6Zm10.6 8.2 2.7-2.8L6.6 1.5c-.4-.2-.8-.3-1.1-.2l9.7 9.3Zm0 2.8-9.7 9.3c.3.1.7 0 1.1-.2l11.3-6.3-2.7-2.8Zm3.9-4.9-2.9 3 .1.1 2.8 2.9 3.1-1.7c.9-.5.9-1.8 0-2.3l-3.1-2Z"/></svg><span class="ctx"><span class="ea">Get it on</span><span class="j">Google Play</span></span></a></div>
+    <p class="note">Free on iPhone and Android. No account needed 💌</p>
   </section>
 </main>
 
-<div class="joinbar" id="joinbar"><span class="jt"><b>Free on Android</b><br>Out now 🎮</span><a class="cta" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer"><span class="ctx"><span class="ea">Get it on</span> <span class="j">Google Play</span></span></a></div>
+<div class="joinbar" id="joinbar"><span class="jt"><b>Free on iPhone and Android</b><br>Out now 🎮</span><a class="cta" data-store href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg><span class="ctx"><span class="j" data-store-name>App Store</span></span></a></div>
 
 <footer>
   <div class="wrap">
@@ -421,6 +430,16 @@ footer a { font-weight: 900; }
     if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { done('Link copied ✓ Send it to her'); }, function () { done('whosrealgame.com'); });
     else done('whosrealgame.com');
   });
+  (function () {
+    var ua = navigator.userAgent || '', android = /Android/i.test(ua);
+    if (!android) return;
+    var els = document.querySelectorAll('[data-store]');
+    for (var k = 0; k < els.length; k++) {
+      els[k].href = 'https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal';
+      var nm = els[k].querySelector('[data-store-name]'); if (nm) nm.textContent = 'Google Play';
+      var ic = els[k].querySelector('.si'); if (ic) ic.outerHTML = '<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l9.2-9.6-9.2-9.6Zm10.6 8.2 2.7-2.8L6.6 1.5c-.4-.2-.8-.3-1.1-.2l9.7 9.3Zm0 2.8-9.7 9.3c.3.1.7 0 1.1-.2l11.3-6.3-2.7-2.8Zm3.9-4.9-2.9 3 .1.1 2.8 2.9 3.1-1.7c.9-.5.9-1.8 0-2.3l-3.1-2Z"/></svg>';
+    }
+  })();
   var bar = document.getElementById('joinbar'), past = false, nearEnd = false, onResult = false;
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
