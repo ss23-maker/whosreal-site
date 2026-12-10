@@ -187,6 +187,9 @@ h2 { font-size: clamp(32px, 4.6vw, 46px); line-height: 1.05; }
 .fl.r { background: var(--coral); color: var(--coral-ink); } .fl.r .dot { background: #E8344E; }
 .fl.a { background: var(--butter); color: var(--butter-ink); } .fl.a .dot { background: #F59E0B; }
 .fl.g { background: var(--mint); color: var(--green); } .fl.g .dot { background: #2BC48A; }
+.mm { margin-top: 18px; padding: 20px 22px; border-radius: 28px; border: 4px solid #fff; box-shadow: 0 6px 0 var(--hard); background: var(--lav); color: var(--lav-ink); display: flex; align-items: center; gap: 16px; }
+.mm .ic { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; background: #fff; box-shadow: 0 3px 0 var(--hard); }
+.mm h3 { font-size: 26px; } .mm p { font-weight: 700; margin-top: 4px; }
 
 .cast { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 36px; align-items: center; }
 .cast > * { min-width: 0; }
@@ -248,6 +251,7 @@ footer a { font-weight: 900; }
   .hfaces i svg { width: 15px; height: 15px; }
   .try { left: 4px; top: -40px; font-size: 15px; }
   .flags { grid-template-columns: 1fr; }
+  .mm { flex-direction: column; align-items: flex-start; gap: 10px; }
   section { padding-block: 40px; }
   .show { padding: 22px; }
 }
@@ -298,7 +302,7 @@ footer a { font-weight: 900; }
         <div class="result" id="result" hidden>
           <h3 id="rh"></h3>
           <p id="rp"></p>
-          <div class="row"><a class="cta" data-store href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">Get all 50 cases</a><button class="linkbtn" id="again" type="button">Play again</button></div>
+          <div class="row"><a class="cta" data-store href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">Get all 100 cases</a><button class="linkbtn" id="again" type="button">Play again</button></div>
           <p class="dm">Free on the App Store and Google Play 🎮</p>
           <button class="sharebtn" id="share" type="button">💌 Send to the friend who’s always the fake</button>
         </div>
@@ -315,6 +319,7 @@ footer a { font-weight: 900; }
       <div class="fl a"><span class="dot"></span><h3>Amber flag</h3><p>She’s real, just flawed. Leave her.</p></div>
       <div class="fl g"><span class="dot"></span><h3>Green flag</h3><p>Your ride or die. Keep her.</p></div>
     </div>
+    <div class="mm"><span class="ic" aria-hidden="true">🕵️‍♀️</span><div><h3>The mastermind</h3><p>Every case has one fake who’s behind the whole thing, and she hides the longest. Send the red flags home first, then catch her in Stage 2. Spot her before that and you really saw right through her.</p></div></div>
     <p class="daily"><span>📅</span> A new case every day. Keep your streak going.</p>
   </section>
 
@@ -322,14 +327,14 @@ footer a { font-weight: 900; }
     <div>
       <div class="eyebrow">Unique original rounds and characters</div>
       <h2 id="orig">Every chat is new. So is every girl.</h2>
-      <p class="lead">Fifty original cases, from your first sleepover to your best friend’s wedding. Each one has its own girls with their own faces, names and secrets. Nobody shows up twice.</p>
+      <p class="lead">100 free cases, from your first sleepover to your best friend’s wedding. Every girl has her own name, personality and secrets. Play their voice notes, and snoop through the phones they leave lying around.</p>
       <div class="stats">
-        <div class="stat"><b>50</b><span>original cases</span></div>
-        <div class="stat"><b>423</b><span>girls, none repeat</span></div>
-        <div class="stat"><b>6</b><span>eras of life</span></div>
+        <div class="stat"><b>100</b><span>free cases</span></div>
+        <div class="stat"><b>800+</b><span>girls to read</span></div>
+        <div class="stat"><b>7</b><span>eras of life</span></div>
       </div>
-      <div class="eras" aria-label="The six eras">
-        <span>🎒 School Era</span><span>💕 Bestie Era</span><span>✨ Main Character Era</span><span>🏡 Family Era</span><span>💼 Work Era</span><span>💘 Love Era</span><span class="fin">🎂 Your birthday finale</span>
+      <div class="eras" aria-label="The seven eras">
+        <span>🎒 School Era</span><span>💕 Bestie Era</span><span>✨ Main Character Era</span><span>🏡 Family Era</span><span>💼 Work Era</span><span>💘 Love Era</span><span>💻 Online Era</span><span class="fin">🎂 Your birthday finale</span>
       </div>
     </div>
     <div class="faces" aria-label="Some of the girls in the game">
@@ -360,7 +365,7 @@ footer a { font-weight: 900; }
     <div class="eyebrow">Good to know</div>
     <h2 id="faq">Questions</h2>
     <div class="faq">
-      <details><summary>Is it free?</summary><p>Yes. All 50 cases are free: up to 3 new cases a day plus the daily case, and a short ad unlocks more. Case packs, No Ads and Unlimited are optional extras.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. All 100 cases are free: up to 3 new cases a day plus the daily case, and a short ad unlocks 2 more. Case packs, No Ads and Unlimited are optional extras.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Just open it and play. Your progress stays on your phone.</p></details>
       <details><summary>Where do I get it?</summary><p>It’s free on the <a href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer">Google Play</a>. Or search “Who’s Real?” in either store.</p></details>
       <details><summary>Is it on iPhone?</summary><p>Yes! It’s out now on the <a href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">App Store</a>, free, same as Android.</p></details>
@@ -457,7 +462,7 @@ footer a { font-weight: 900; }
     mem = used() + 1; setPlays(mem);
     var win = chosen.role === 'r';
     document.getElementById('rh').textContent = win ? 'You caught her 🎉' : (chosen.role === 'g' ? 'You sent home your green flag 😭' : 'She’s real, just flawed');
-    document.getElementById('rp').textContent = (win ? 'That’s one round of one case. The game has 50 cases and 423 girls.' : 'The fake was ' + fake.name + '. She slipped. The game has 50 cases to practise on.')
+    document.getElementById('rp').textContent = (win ? 'That’s one round of one case. The game has 100 cases and 800+ girls.' : 'The fake was ' + fake.name + '. She slipped. The game has 100 cases to practise on.')
       + (used() >= MAX ? ' That was your last free round here.' : '');
     showLeft(); result.hidden = false;
   }
@@ -495,7 +500,7 @@ footer a { font-weight: 900; }
   if (used() >= MAX) {
     document.getElementById('feed').classList.add('done'); task.hidden = true;
     document.getElementById('rh').textContent = 'That’s your 3 free rounds 🎉';
-    document.getElementById('rp').textContent = 'The full game has 50 cases and 423 girls waiting for you.';
+    document.getElementById('rp').textContent = 'The full game has 100 cases and 800+ girls waiting for you.';
     showLeft(); result.hidden = false;
   }
 })();
