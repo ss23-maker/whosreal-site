@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gim50jYTAgI8NIbVW3PKiDctKn8S0tG6VfnHAkpBTpE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4wXhM8YKxHnrsHF+8j+6Mcw2AwTNEFUQkEcoT4uYuDs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="art/icon.png">
@@ -269,6 +269,23 @@ footer a { font-weight: 900; }
   footer { padding-bottom: 128px; }
 }
 @media (max-width: 420px) { .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); } .faces span:nth-child(n+13) { display: none; } .socials { grid-template-columns: 1fr; } }
+/* Update 1.5: the Holiday Drama Week banner (shown by the script from now until Dec 27), what's new, and the story line */
+.xmas { margin-top: 8px; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 28px; border: 4px solid #fff; box-shadow: 0 6px 0 var(--hard); background: var(--mint); color: var(--green); }
+.xf { flex: none; display: flex; }
+.xf img { width: 52px; height: 64px; object-fit: cover; border-radius: 16px; border: 3px solid #fff; background: #fff; box-shadow: 0 3px 0 var(--hard); }
+.xf img + img { margin-left: -14px; }
+.xt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.xt b { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.1; }
+.xt span { font-weight: 700; }
+.xc { flex: none; padding: 7px 13px; border-radius: 999px; background: #fff; color: var(--green); font-weight: 900; font-size: 14px; box-shadow: 0 3px 0 var(--hard); }
+.news { margin-top: 24px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.nw { padding: 18px; border-radius: 24px; background: var(--card); box-shadow: 0 5px 0 var(--hard); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.nw span { font-size: 26px; line-height: 1; margin-bottom: 4px; }
+.nw h3 { font-size: 19px; }
+.nw p { font-weight: 700; color: var(--muted); font-size: 14.5px; }
+.story { margin-top: 14px; font-weight: 800; }
+@media (max-width: 820px) { .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nw:last-child { grid-column: 1 / -1; } .xmas { flex-wrap: wrap; gap: 12px; } .xt { flex: 1 1 100%; order: 2; } .xc { margin-left: auto; } }
+@media (max-width: 420px) { .xt b { font-size: 20px; } }
 </style>
 </head>
 <body>
@@ -281,7 +298,7 @@ footer a { font-weight: 900; }
   <div class="wrap hero">
     <div>
       <h1><span class="t1">Eliminate the red flags.</span> <span class="t2">Find the green flag.</span></h1>
-      <div class="hfaces" aria-hidden="true"><div class="hrow back"><span><img src="art/aaliyah.webp" alt=""></span><span><img src="art/juliana.webp" alt=""></span><span><img src="art/paisley.webp" alt=""></span></div><div class="hrow front"><span><img src="art/yuna.webp" alt=""><i><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="#3B1140" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.5h11l-2.6 4 2.6 4H7z" fill="#E8344E"/></svg></i></span><span><img src="art/gigi.webp" alt=""><i><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="#3B1140" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.5h11l-2.6 4 2.6 4H7z" fill="#2BC48A"/></svg></i></span></div></div>
+      <div class="hfaces" aria-hidden="true"><div class="hrow back"><span><img src="art/aaliyah.webp" alt=""></span><span><img src="art/avery.webp" alt=""></span><span><img src="art/paisley.webp" alt=""></span></div><div class="hrow front"><span><img src="art/aiko.webp" alt=""><i><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="#3B1140" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.5h11l-2.6 4 2.6 4H7z" fill="#E8344E"/></svg></i></span><span><img src="art/gigi.webp" alt=""><i><svg viewBox="0 0 24 24"><path d="M6 21V4" stroke="#3B1140" stroke-width="2.6" stroke-linecap="round"/><path d="M7 4.5h11l-2.6 4 2.6 4H7z" fill="#2BC48A"/></svg></i></span></div></div>
       <p class="sub">Read the group chat. Send the fakes home. Keep the friends who are really real.</p>
       <div class="acts">
         <div class="stores"><a class="cta store ios" id="getit" href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-3.9ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z"/></svg><span class="ctx"><span class="ea">Download on the</span><span class="j">App Store</span></span></a><a class="cta store" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l9.2-9.6-9.2-9.6Zm10.6 8.2 2.7-2.8L6.6 1.5c-.4-.2-.8-.3-1.1-.2l9.7 9.3Zm0 2.8-9.7 9.3c.3.1.7 0 1.1-.2l11.3-6.3-2.7-2.8Zm3.9-4.9-2.9 3 .1.1 2.8 2.9 3.1-1.7c.9-.5.9-1.8 0-2.3l-3.1-2Z"/></svg><span class="ctx"><span class="ea">Get it on</span><span class="j">Google Play</span></span></a></div>
@@ -292,7 +309,7 @@ footer a { font-weight: 900; }
     <div class="phone" id="play" aria-label="Playable sample round">
       <div class="try" aria-hidden="true">Try it! Spot the fake</div>
       <div class="ph-head">
-        <div class="stack" id="phstack"><img src="art/riley.webp" alt=""><img src="art/madeline.webp" alt=""><img src="art/savannah.webp" alt=""></div>
+        <div class="stack" id="phstack"><img src="art/riley.webp" alt=""><img src="art/stella.webp" alt=""><img src="art/savannah.webp" alt=""></div>
         <div><b id="phname">Sleepover group chat 🛏️</b><span>you and 3 girls</span></div>
       </div>
       <div class="feed" id="feed">
@@ -310,6 +327,12 @@ footer a { font-weight: 900; }
     </div>
   </div>
 
+  <div class="wrap"><div class="xmas" id="xmas" hidden>
+    <div class="xf" aria-hidden="true"><img src="art/x/tatum.webp" alt=""><img src="art/x/nyla.webp" alt=""><img src="art/x/savannah.webp" alt=""></div>
+    <div class="xt"><b>🎄 Holiday Drama Week</b><span>Three holiday group chats, Dec 19 to 27. Two of them are gone when the week ends.</span></div>
+    <span class="xc" id="xmasc">Starts Dec 19</span>
+  </div></div>
+
   <section class="wrap" aria-labelledby="how">
     <div class="eyebrow">How it plays</div>
     <h2 id="how">Three flags. One group chat.</h2>
@@ -323,10 +346,23 @@ footer a { font-weight: 900; }
     <p class="daily"><span>📅</span> A new case every day. Keep your streak going.</p>
   </section>
 
+  <section class="wrap" aria-labelledby="yours">
+    <div class="eyebrow">New in the game</div>
+    <h2 id="yours">Make it yours.</h2>
+    <p class="lead">Build your profile with your face, your name and your chat theme. Then stand in every line-up as You.</p>
+    <div class="news">
+      <div class="nw"><span aria-hidden="true">💡</span><h3>Hints</h3><p>Stuck? Clear one girl a round.</p></div>
+      <div class="nw"><span aria-hidden="true">❄️</span><h3>Streak freezes</h3><p>Miss a day and keep your streak.</p></div>
+      <div class="nw"><span aria-hidden="true">🎨</span><h3>Chat themes</h3><p>Recolour the whole group chat.</p></div>
+      <div class="nw"><span aria-hidden="true">⚔️</span><h3>Challenge a friend</h3><p>Won a case? Dare a friend to beat you.</p></div>
+      <div class="nw"><span aria-hidden="true">🗓️</span><h3>Monthly events</h3><p>A new challenge every month, with a bonus while it runs.</p></div>
+    </div>
+  </section>
+
   <section class="wrap cast" aria-labelledby="orig">
     <div>
       <div class="eyebrow">Unique original rounds and characters</div>
-      <h2 id="orig">Every chat is new. So is every girl.</h2>
+      <h2 id="orig">Every chat is new. Every girl has a secret.</h2>
       <p class="lead">100 free cases, from your first sleepover to your best friend’s wedding. Every girl has her own name, personality and secrets. Play their voice notes, and snoop through the phones they leave lying around.</p>
       <div class="stats">
         <div class="stat"><b>100</b><span>free cases</span></div>
@@ -338,12 +374,12 @@ footer a { font-weight: 900; }
       </div>
     </div>
     <div class="faces" aria-label="Some of the girls in the game">
-      <span><img src="art/harmony.webp" alt="" loading="lazy"></span><span><img src="art/yuna.webp" alt="" loading="lazy"></span><span><img src="art/juliana.webp" alt="" loading="lazy"></span>
-      <span><img src="art/aaliyah.webp" alt="" loading="lazy"></span><span><img src="art/lilly.webp" alt="" loading="lazy"></span><span><img src="art/elaine.webp" alt="" loading="lazy"></span>
-      <span><img src="art/delilah.webp" alt="" loading="lazy"></span><span><img src="art/paz.webp" alt="" loading="lazy"></span><span><img src="art/gigi.webp" alt="" loading="lazy"></span>
-      <span><img src="art/paisley.webp" alt="" loading="lazy"></span><span><img src="art/imara.webp" alt="" loading="lazy"></span><span><img src="art/brooklyn.webp" alt="" loading="lazy"></span>
-      <span><img src="art/roxy.webp" alt="" loading="lazy"></span><span><img src="art/casey.webp" alt="" loading="lazy"></span><span><img src="art/libby.webp" alt="" loading="lazy"></span>
-      <span><img src="art/riley.webp" alt="" loading="lazy"></span><span><img src="art/madeline.webp" alt="" loading="lazy"></span><span><img src="art/savannah.webp" alt="" loading="lazy"></span>
+      <span><img src="art/harmony.webp" alt="" loading="lazy"></span><span><img src="art/yuki.webp" alt="" loading="lazy"></span><span><img src="art/sofia.webp" alt="" loading="lazy"></span>
+      <span><img src="art/aaliyah.webp" alt="" loading="lazy"></span><span><img src="art/lilly.webp" alt="" loading="lazy"></span><span><img src="art/claire.webp" alt="" loading="lazy"></span>
+      <span><img src="art/delilah.webp" alt="" loading="lazy"></span><span><img src="art/paloma.webp" alt="" loading="lazy"></span><span><img src="art/gigi.webp" alt="" loading="lazy"></span>
+      <span><img src="art/paisley.webp" alt="" loading="lazy"></span><span><img src="art/amara.webp" alt="" loading="lazy"></span><span><img src="art/brooklyn.webp" alt="" loading="lazy"></span>
+      <span><img src="art/hailey.webp" alt="" loading="lazy"></span><span><img src="art/isla.webp" alt="" loading="lazy"></span><span><img src="art/libby.webp" alt="" loading="lazy"></span>
+      <span><img src="art/riley.webp" alt="" loading="lazy"></span><span><img src="art/stella.webp" alt="" loading="lazy"></span><span><img src="art/savannah.webp" alt="" loading="lazy"></span>
     </div>
   </section>
 
@@ -353,6 +389,7 @@ footer a { font-weight: 900; }
         <div class="eyebrow">From the series</div>
         <h2 id="series">You voted in the comments. Now you play it.</h2>
         <p class="lead">Who’s Real? started as a series where the comments decide who goes home. The game puts the vote in your hands.</p>
+        <p class="story">💌 Got friend drama? <a href="https://ig.me/m/whosreal.game" target="_blank" rel="noopener noreferrer">Send us your story</a>. If it becomes a case, your @ goes on it.</p>
       </div>
       <div class="socials" id="socials">
         <a class="soc" href="https://www.instagram.com/whosreal.game/" target="_blank" rel="noopener noreferrer"><b>Instagram</b><span>@whosreal.game</span></a>
@@ -365,8 +402,8 @@ footer a { font-weight: 900; }
     <div class="eyebrow">Good to know</div>
     <h2 id="faq">Questions</h2>
     <div class="faq">
-      <details><summary>Is it free?</summary><p>Yes. All 100 cases are free: up to 3 new cases a day plus the daily case, and a short ad unlocks 2 more. Case packs, No Ads and Unlimited are optional extras.</p></details>
-      <details><summary>Do I need an account?</summary><p>No. Just open it and play. Your progress stays on your phone.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. All 100 cases are free: 5 new cases a day plus the daily case, and short ads unlock more. Case packs, No Ads and Unlimited are optional extras.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. Make your profile and play. Your profile and progress stay on your phone.</p></details>
       <details><summary>Where do I get it?</summary><p>It’s free on the <a href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal" target="_blank" rel="noopener noreferrer">Google Play</a>. Or search “Who’s Real?” in either store.</p></details>
       <details><summary>Is it on iPhone?</summary><p>Yes! It’s out now on the <a href="https://apps.apple.com/app/id6841280035" target="_blank" rel="noopener noreferrer">App Store</a>, free, same as Android.</p></details>
       <details><summary>Are there ads?</summary><p>A few, mostly ones you choose to watch for a bonus. No Ads turns off the in-between ones, and Unlimited turns them all off.</p></details>
@@ -392,34 +429,41 @@ footer a { font-weight: 900; }
 <script>
 (function () {
   // Seven real first rounds from the game's cases. Each visitor gets 3 of them, picked at random, one per play.
+  // Holiday Drama Week (Dec 19 to 27, the phone's own date like the game): "Starts Dec 19" before it, "On now" during it, gone after.
+  (function () {
+    var d = new Date(), y = d.getFullYear(), md = (d.getMonth() + 1) * 100 + d.getDate(), x = document.getElementById('xmas');
+    if (y !== 2026 || md > 1227 || md < 1201) return;
+    if (md >= 1219) document.getElementById('xmasc').textContent = 'On now · ends Dec 27';
+    x.hidden = false;
+  })();
   var CHATS = [
     { name: 'Sleepover group chat 🛏️', me: 'hosting a sleepover this weekend!! what does everyone want to do? 🛏️', girls: [
       { id: 'riley', name: 'Riley', tint: '#F9C6DA', role: 'g', text: 'pillow fort and junk food. I’ll bring blankets 🧸', title: 'The Pillow Fort Architect', why: 'Real. Kind, loyal and the last one awake talking. Keep her.' },
-      { id: 'madeline', name: 'Madeline', tint: '#FBE7B0', role: 'r', text: 'can I film everyone in their pajamas? I promised my followers a sleepover vlog 📱', title: 'The Content Girl', why: 'Fake. She’s here for the views, not for you.' },
+      { id: 'stella', name: 'Stella', tint: '#FBE7B0', role: 'r', text: 'can I film everyone in their pajamas? I promised my followers a sleepover vlog 📱', title: 'The Content Girl', why: 'Fake. She’s here for the views, not for you.' },
       { id: 'savannah', name: 'Savannah', tint: '#DCCBFA', role: 'a', text: 'yes!! one sec, brb 📱', title: 'Always On Her Phone', why: 'Real, just flawed. Her mom makes her check in every hour.' } ] },
     { name: 'Road trip group chat 🚗', me: 'road trip down the coast next week!! everyone chip in for gas? ⛽', girls: [
       { id: 'evelyn', name: 'Evelyn', tint: '#F9C6DA', role: 'g', text: 'sent you my share 💸 and I can drive the night parts', title: 'The Co-Pilot', why: 'Real. Reads the map, splits the gas, takes the night drive. Keep her.' },
       { id: 'quinn', name: 'Quinn', tint: '#FBE7B0', role: 'r', text: 'I’m a bit short for gas. can you cover me? I just bought new sunglasses though 😎', title: 'The Gas Dodger', why: 'Fake. Never has money for gas. Has money for everything else.' },
       { id: 'lacey', name: 'Lacey', tint: '#CDE8D3', role: 'a', text: 'can I sit by a window? I get so carsick, sorry 🥴', title: 'The Carsick One', why: 'Real, just flawed. She needs the window down. Not her fault.' } ] },
     { name: 'Cabin 7 group chat ⛺', me: 'two weeks at summer camp with you girls!! who’s taking which bunk? ⛺', girls: [
-      { id: 'finley', name: 'Finley', tint: '#F9C6DA', role: 'g', text: 'take the top one, I don’t mind. bottom’s easier for me anyway', title: 'The Captain’s Pick', why: 'Real. She picks you for her team, every time. Keep her.' },
+      { id: 'julia', name: 'Julia', tint: '#F9C6DA', role: 'g', text: 'take the top one, I don’t mind. bottom’s easier for me anyway', title: 'The Captain’s Pick', why: 'Real. She picks you for her team, every time. Keep her.' },
       { id: 'keziah', name: 'Keziah', tint: '#FBE7B0', role: 'r', text: 'you’re my fave!! so can I have your bottom bunk? and your fan? 🥺', title: 'The Bunk Bargainer', why: 'Fake. Sweet when she wants something. Wants your bunk, your fan and your snacks.' },
-      { id: 'sophie', name: 'Sophie', tint: '#CDE8D3', role: 'a', text: 'any bunk is fine. I miss my bed already', title: 'The Letter Writer', why: 'Real, just flawed. She misses her mom and means well.' } ] },
+      { id: 'kendall', name: 'Kendall', tint: '#CDE8D3', role: 'a', text: 'any bunk is fine. I miss my bed already', title: 'The Letter Writer', why: 'Real, just flawed. She misses her mom and means well.' } ] },
     { name: 'Party group chat 🥳', me: 'my 21st is saturday!! who’s coming early to help set up? 🥳', girls: [
-      { id: 'paz', name: 'Paz', tint: '#F9C6DA', role: 'g', text: 'I’ll come at 3. I’ve got the tape and the fairy lights', title: 'The Day-Oner', why: 'Real. She remembers what you told her years ago, and shows up. Keep her.' },
+      { id: 'valentina', name: 'Valentina', tint: '#F9C6DA', role: 'g', text: 'I’ll come at 3. I’ve got the tape and the fairy lights', title: 'The Day-Oner', why: 'Real. She remembers what you told her years ago, and shows up. Keep her.' },
       { id: 'libby', name: 'Libby', tint: '#FBE7B0', role: 'r', text: 'can I bring 6 people? they don’t know you, but they need somewhere to go tonight', title: 'The Guest List Filler', why: 'Fake. Your party is just somewhere for her friends to go.' },
-      { id: 'yuna', name: 'Yuna', tint: '#DCCBFA', role: 'a', text: 'I’ll come at 4. I lived with you for two years, I know you’ll forget the tape', title: 'The Ex-Roommate', why: 'Real, just flawed. She knows all your embarrassing stories, but only tells the nice ones.' } ] },
+      { id: 'yuki', name: 'Yuki', tint: '#DCCBFA', role: 'a', text: 'I’ll come at 4. I lived with you for two years, I know you’ll forget the tape', title: 'The Ex-Roommate', why: 'Real, just flawed. She knows all your embarrassing stories, but only tells the nice ones.' } ] },
     { name: 'Prom group chat 💃', me: 'prom is in two weeks!! who wants to get ready at mine? 💃', girls: [
-      { id: 'rosalia', name: 'Rosalia', tint: '#F9C6DA', role: 'g', text: 'me! I’ll bring my curling wand and safety pins', title: 'The Ride or Die', why: 'Real. Shows up early, stays late, carries safety pins. Keep her.' },
+      { id: 'camila', name: 'Camila', tint: '#F9C6DA', role: 'g', text: 'me! I’ll bring my curling wand and safety pins', title: 'The Ride or Die', why: 'Real. Shows up early, stays late, carries safety pins. Keep her.' },
       { id: 'natalie', name: 'Natalie', tint: '#FBE7B0', role: 'r', text: 'the boys already know your dress is green. I might have described it. in detail 🙊', title: 'The Tell-All', why: 'Fake. In the girls’ chat by day. Sends it all to the boys’ chat.' },
-      { id: 'myra', name: 'Myra', tint: '#DCCBFA', role: 'a', text: 'yes!! but heads up, my dad is chaperoning. he’s bringing a whistle. I’m so sorry ❤️', title: 'The Chaperone’s Daughter', why: 'Real, just flawed. Her dad is chaperoning. She is mortified.' } ] },
+      { id: 'meera', name: 'Meera', tint: '#DCCBFA', role: 'a', text: 'yes!! but heads up, my dad is chaperoning. he’s bringing a whistle. I’m so sorry ❤️', title: 'The Chaperone’s Daughter', why: 'Real, just flawed. Her dad is chaperoning. She is mortified.' } ] },
     { name: 'Festival group chat 🎶', me: 'first festival this weekend!! who’s sharing a tent with me? ⛺', girls: [
-      { id: 'meilin', name: 'Meilin', tint: '#F9C6DA', role: 'g', text: 'me. I’ve got a spare sleeping mat and a flashlight ⛺', title: 'The Meeting Spot', why: 'Real. Sticks to the buddy system and checks on you. Keep her.' },
+      { id: 'mei', name: 'Mei', tint: '#F9C6DA', role: 'g', text: 'me. I’ve got a spare sleeping mat and a flashlight ⛺', title: 'The Meeting Spot', why: 'Real. Sticks to the buddy system and checks on you. Keep her.' },
       { id: 'nour', name: 'Nour', tint: '#FBE7B0', role: 'r', text: 'I’ll share your tent!! I didn’t bring one. or food. or water lol 😬', title: 'The Empty-Handed Camper', why: 'Fake. Shares your tent, your food and your water. Brought nothing.' },
-      { id: 'odette', name: 'Odette', tint: '#DCCBFA', role: 'a', text: 'I’ll share! do you have sunscreen? I forgot mine', title: 'The Lobster', why: 'Real, just flawed. Forgot sunscreen, not her friends.' } ] },
+      { id: 'leah', name: 'Leah', tint: '#DCCBFA', role: 'a', text: 'I’ll share! do you have sunscreen? I forgot mine', title: 'The Lobster', why: 'Real, just flawed. Forgot sunscreen, not her friends.' } ] },
     { name: 'His family’s group chat 🎄', me: 'first christmas with his family. just got here with a store-bought pie 🥧', girls: [
       { id: 'chloe', name: 'Chloe', tint: '#DCCBFA', role: 'g', text: 'perfect, I’ll put it in the fridge. come meet everyone, I’ll introduce you', title: 'The Family Translator', why: 'Real. Shows you the ropes and covers for you when you slip. Keep her.' },
-      { id: 'mariah', name: 'Mariah', tint: '#FBE7B0', role: 'r', text: 'store-bought? Hannah always made hers from scratch. just saying 🙂', title: 'Team Hannah', why: 'Fake. Still on his ex’s side, and she reports back to her.' },
+      { id: 'tiana', name: 'Tiana', tint: '#FBE7B0', role: 'r', text: 'store-bought? Hannah always made hers from scratch. just saying 🙂', title: 'Team Hannah', why: 'Fake. Still on his ex’s side, and she reports back to her.' },
       { id: 'farah', name: 'Farah', tint: '#CDE8D3', role: 'a', text: 'hey. wifi password is on the fridge', title: 'The Phone Zombie', why: 'Real, just flawed. Barely looks up, but harmless.' } ] }
   ];
   var GIRLS = CHATS[0].girls;
