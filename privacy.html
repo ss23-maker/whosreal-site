@@ -64,13 +64,19 @@ ul { padding-left: 22px; }
 <ul>
 <li>It has no accounts or sign-in.</li>
 <li>It never changes a case because of ads. Every case plays the same for everyone.</li>
-<li>It contains no analytics, crash reporting or tracking tools of its own. The only thing it sends about your play is the anonymous vote count described below.</li>
+<li>It contains no crash reporting and no third-party analytics or tracking tools. What it sends about your play is anonymous: the vote totals, daily play counts and friend link counts described below.</li>
 <li>It does not use your phone’s location services, contacts, camera or microphone, and it never reads your photos. On iPhone, it only asks to add a picture to your photos when you tap Save on a result picture.</li>
 </ul>
 
 <h2>How everyone voted</h2>
 <p>The first time you finish a case, the app sends your votes in that case so the game can show how everyone voted: who you sent home in each round, who you kept at the final vote, and how many stars you got. They are added to running totals for that case and are not stored on their own. Nothing else goes with them: no name, profile, advertising ID, device ID or account. Replays of a case are not sent.</p>
 <p>The totals are kept in Google Cloud Firestore, a database run by Google as part of Firebase. Like any server, it sees your IP address when the votes arrive; we do not store it. When you open a case, the app reads that case’s totals to show the bars. Because the votes cannot be traced back to you, we cannot find or delete one player’s votes.</p>
+<h2>Anonymous play counts</h2>
+<p>From Update 2 of the game, the apps add to daily totals so we can see how the game is doing: how many phones played that day (and whether it was the first day, or a return 1, 7 or 30 days later), how many cases were started, finished and won, which era they were in, how many were shared and to which kind of app (for example WhatsApp or Messages), and whether it was an iPhone or Android phone. Each phone sends its counts as plain numbers at most every few hours. They are added to the totals for that day and are not stored on their own. Nothing else goes with them: no name, profile, advertising ID, device ID or account. The totals are kept in the same Google Cloud Firestore database as the vote totals.</p>
+
+<h2>Friend links</h2>
+<p>When you share the game or challenge a friend, the link includes a random 8-letter friend code made on your phone. It is not linked to your name, profile or any ID. When a friend opens your link, or installs the Android app from it, and then finishes their first case, the database adds one to that code’s total, and your game gives you a golden ticket (up to 5 every 30 days). The database only keeps three numbers for each code: link opens, friends who joined and friends who finished a case. On Android, the app reads the Google Play install referrer once, only to find a friend code; on iPhone, the code comes only from a link you open.</p>
+
 <h2>Voice notes</h2>
 <p>When you play a voice note, the app downloads that clip from our website, whosrealgame.com, which is hosted by GitHub Pages. Like any website, the host sees your IP address when it sends the clip. We do not keep a record of who plays what.</p>
 <h2>Daily reminders</h2>
@@ -84,6 +90,8 @@ ul { padding-left: 22px; }
 
 <h2>This website</h2>
 <p>whosrealgame.com uses Cloudflare Web Analytics to count visits, so we can see how many people visit and which pages and links they use. It sets no cookies, does not use your advertising ID and does not follow you across other websites. Cloudflare sees basic request details, such as the page, your browser type and your IP address, and only gives us totals. Cloudflare explains this at <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">cloudflare.com/web-analytics</a>. The Google Play buttons on the site include a label saying the visit came from this website, so Google Play can show us how many installs the site brought in.</p>
+
+<p>The friend link page (whosrealgame.com/f/) also adds one to the anonymous daily totals and to the friend code’s link opens when it is opened, and counts which button was tapped.</p>
 
 <h2>Children</h2>
 <p>Who’s Real? is made for players aged 13 and over. We do not knowingly collect personal information from anyone, including children under 13. Ads in the game are limited to content rated suitable for teens.</p>

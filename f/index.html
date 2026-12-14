@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uB9TH+e9uabG+MiCYLQvNCVdtnDq6+MNNTRaXHevdOo=' https://static.cloudflareinsights.com; connect-src https://firestore.googleapis.com https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex">
+<title>Your friend sent you Who’s Real?</title>
+<meta name="description" content="Your friend wants you to play Who’s Real? Every group chat has fakes. Can you spot them?">
+<meta property="og:title" content="Your friend sent you Who’s Real?">
+<meta property="og:description" content="Every group chat has fakes. Can you spot them? Free on iPhone and Android.">
+<meta property="og:image" content="https://whosrealgame.com/art/icon.png">
+<link rel="icon" href="../art/icon.png">
+<style>
+@font-face{font-family:'Bagel Fat One';font-weight:400;font-display:swap;src:url(../fonts/bagel.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(../fonts/nunito-500.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(../fonts/nunito-700.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:500;color:#3A1530;display:flex;align-items:center;justify-content:center;padding:28px 18px;
+  background:#FFE3EE;background-image:linear-gradient(90deg,rgba(255,255,255,.45) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.45) 50%,transparent 50%);background-size:44px 44px}
+.card{width:100%;max-width:400px;background:#fff;border-radius:30px;padding:30px 24px 24px;text-align:center;box-shadow:0 18px 50px rgba(160,40,90,.18),0 0 0 4px #FFD0E2}
+.faces{display:flex;justify-content:center;margin:0 0 14px}
+.faces img{width:66px;height:66px;border-radius:50%;border:4px solid #fff;object-fit:cover;background:#FFE3EE;margin:0 -8px;box-shadow:0 4px 10px rgba(160,40,90,.15)}
+.faces img:nth-child(2){width:78px;height:78px;margin-top:-8px;z-index:1}
+.icon{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 12px}
+h1{font-family:'Bagel Fat One',system-ui,sans-serif;font-weight:400;font-size:34px;line-height:1.05;color:#E0457B;margin:2px 0 10px}
+p{font-size:17px;line-height:1.4;margin:0 0 18px}
+.stars{font-size:26px;letter-spacing:2px;margin:-6px 0 12px}
+.btn{display:block;width:100%;padding:15px 18px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;margin:10px 0 0}
+.go{background:linear-gradient(180deg,#F25C9A,#D83F84);color:#fff;box-shadow:0 6px 0 #B92F6C}
+.alt{background:#FFF0F6;color:#B92F6C;border:2px solid #FFC6DC}
+.open{background:none;color:#B92F6C;font-size:15px;text-decoration:underline;margin-top:16px;padding:6px}
+.small{font-size:13px;color:#9A6A84;margin:16px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="faces" aria-hidden="true"><img src="../art/chloe.webp" alt=""><img src="../art/isla.webp" alt=""><img src="../art/kendall.webp" alt=""></div>
+  <h1 id="h">Your friend sent you Who’s Real?</h1>
+  <div class="stars" id="stars" hidden></div>
+  <p id="sub">Every group chat has fakes. Send the red flags home and find the green flag. A new case every day.</p>
+  <a class="btn go" id="b1" href="https://apps.apple.com/app/id6841280035">Get it on the App Store</a>
+  <a class="btn alt" id="b2" href="https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal">Get it on Google Play</a>
+  <a class="btn open" id="open" href="whosreal://f">Already have it? Open the game</a>
+  <p class="small">Free on iPhone and Android</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), r = (q.get('r') || '').toLowerCase(), ok = /^[a-z0-9]{8}$/.test(r);
+  var c = q.get('c') || '', k = q.get('k') || '', st = Math.max(0, Math.min(3, parseInt(q.get('st'), 10) || 0)), pts = parseInt(q.get('p'), 10) || 0;
+  var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  var pl = ios ? 'i' : android ? 'a' : 'o';
+  var ref = ok ? 'r=' + r + '&utm_source=friend&utm_medium=share' : 'utm_source=whosrealgame.com&utm_medium=friend_page';
+  var play = 'https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal&referrer=' + encodeURIComponent(ref);
+  var appst = 'https://apps.apple.com/app/id6841280035';
+  var b1 = document.getElementById('b1'), b2 = document.getElementById('b2'), op = document.getElementById('open');
+  if (android) { b1.textContent = 'Get it on Google Play'; b1.href = play; b2.textContent = 'Get it on the App Store'; b2.href = appst; }
+  else { b1.href = appst; b2.href = play; }
+  if (ios || android) b2.hidden = true; else op.hidden = true;   /* phones: just their store; computers: both stores, no open button */
+  /* the game opens the same link: friend code and, for a challenge, the case and the friend's score */
+  var lk = [];
+  if (ok) lk.push('r=' + r);
+  if (/^[a-z0-9]{1,40}$/.test(c) && /^\d{1,10}$/.test(k)) { lk.push('c=' + c, 'k=' + k, 'st=' + st, 'p=' + pts); }
+  op.href = 'whosreal://f' + (lk.length ? '?' + lk.join('&') : '');
+  if (c && /^[a-z0-9]{1,40}$/.test(c)) {
+    document.getElementById('h').textContent = 'Can you beat your friend?';
+    var s = document.getElementById('stars'); s.textContent = '⭐'.repeat(st) + '☆'.repeat(3 - st); s.hidden = false;
+    document.getElementById('sub').textContent = 'Your friend got ' + st + ' of 3 stars and ' + pts + ' points on a case in Who’s Real? Get the game, then open the link again to play the same case.';
+  }
+  /* counting: link opens (once a visit) and which button was tapped. Anonymous totals only, in the game's own database. */
+  var DOC = 'projects/whosreal-fd426/databases/(default)/documents', URL = 'https://firestore.googleapis.com/v1/' + DOC + ':commit', day = new Date().toISOString().slice(0, 10);
+  function inc(doc, keys) { return { transform: { document: DOC + '/' + doc, fieldTransforms: keys.map(function (x) { return { fieldPath: x, increment: { integerValue: '1' } }; }) } }; }
+  function send(writes) { try { fetch(URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: writes }) }).catch(function () {}); } catch (e) {} }
+  var seen = false; try { seen = sessionStorage.getItem('wr-f') === r + c; sessionStorage.setItem('wr-f', r + c); } catch (e) {}
+  if (!seen) { var w = [inc('stats/' + day, ['rc', 'rc_' + pl])]; if (ok) w.push(inc('ref/' + r, ['c'])); send(w); }
+  function tap(key) { return function () { send([inc('stats/' + day, [key])]); }; }
+  b1.addEventListener('click', tap(android ? 'rsa' : 'rsi'));
+  b2.addEventListener('click', tap(android ? 'rsi' : 'rsa'));
+  op.addEventListener('click', tap('rop'));
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b560b2d637194ac2afe4c61e3baadccd"}'></script>
+</body>
+</html>
