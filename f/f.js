@@ -1,7 +1,7 @@
 /* The page a friend lands on: a 30-second version of the case she was sent. Nothing to install, no account, no names.
    whosrealgame.com/f/<case>/ (Spanish: /f/es/<case>/) ?d=<friend code, 8><c they'd catch her | f they'd fall for it | n no bet><seed, base 36>
    Older links (/f/?r=&c=&k=) and plain invites (/f/?r=) land here too.
-   window.FRIEND(root, o): o = { q: query string, id: case, get(id, es) -> promise of its data, face(id) -> picture, send(writes), share(text, url),
+   window.FRIEND(root, o): o = { q: query string, id: case, get(id, es) -> promise of its data, face(id) -> picture, send(record, { name: how many }, told(status)), share(text, url),
    ios, android, box }. The test copy of the game uses the same file with its own o. */
 (function () {
   'use strict';
@@ -34,7 +34,21 @@
     try { got = localStorage.getItem(KEY); } catch (e) {}
     function T(en, sp) { return es ? sp : en; }
     var day = function () { return new Date().toISOString().slice(0, 10); };
-    function count(ks, extra) { var w = [['friend/' + day(), ks]]; if (extra) w = w.concat(extra); try { o.send(w); } catch (e) {} }
+/* the day's counts go in one record and in one write a visit, when she leaves: the free plan takes 20,000 writes a day, and
+       the answers themselves come first. If the database doesn't know the newest names yet, the older ones go on their own */
+    var pend = {};
+    function count(k) { pend[k] = (pend[k] || 0) + 1; }
+    function flush() {
+      var k = pend, all = Object.keys(k), old = {}, n = 0; if (!all.length) return; pend = {};
+      all.forEach(function (x) { if (/^r/.test(x)) { old[x] = k[x]; n++; } });
+      try { o.send('stats/' + day(), k, function (st) { if (st === 403 && n && n < all.length) o.send('stats/' + day(), old); }); } catch (e) {}
+    }
+    /* an answer that didn't get through (no signal, or the day's limit reached) waits in this browser and goes with the next visit */
+    function answer(doc, k) {
+      var keep = function (on) { try { var w = JSON.parse(localStorage.getItem('wr-wait') || '{}'); if (on) w[doc + ' ' + k] = Date.now(); else delete w[doc + ' ' + k]; localStorage.setItem('wr-wait', JSON.stringify(w)); } catch (e) {} };
+      var ks = {}; ks[k] = 1; try { o.send(doc, ks, function (st) { keep(st === 0 || st === 429 || st >= 500); }); } catch (e) {}
+    }
+    try { var W0 = JSON.parse(localStorage.getItem('wr-wait') || '{}'); Object.keys(W0).forEach(function (x) { var a = x.split(' '); if (Date.now() - W0[x] < 14 * 864e5) answer(a[0], a[1]); }); } catch (e) {}
     function img(id) { return '<img src="' + o.face(id) + '" alt="">'; }
     function fill(s) { return esc(s).replace(/\{(\w+)\}/g, function (m, k) { return W[k] ? name(W[k]) : m; }); }
     var mx = function () { return C.gy.length > 0; }, him = function (k) { return C.gy.indexOf(W[k]) >= 0; };
@@ -87,23 +101,23 @@
       }
       else if (a === 'lock' && sel && !got) {
         got = sel; try { localStorage.setItem(KEY, got); } catch (x) {}
-        count(got === 'imp' ? ['pa', 'pc'] : ['pa'], L.d && !L.plain ? [['dare/' + L.r + '_' + L.c, ['p' + C.ks.indexOf(got)]]] : null);
+        count('pa'); if (got === 'imp') count('pc');
+        if (L.d && !L.plain) answer('dare/' + L.r + '_' + L.c, 'p' + C.ks.indexOf(got));
         if (o.done) o.done(C.ks.indexOf(got)); draw(true);
       }
-      /* the store and open taps also go where the page before this one counted them, so the daily numbers don't break */
-      else if (a === 'apple' || a === 'play') { count(['ps'], [['stats/' + day(), [a === 'play' ? 'rsa' : 'rsi']]]); store = true; }
-      else if (a === 'open') count(['pg'], [['stats/' + day(), ['rop']]]);
+      else if (a === 'apple' || a === 'play') { count(a === 'play' ? 'rsa' : 'rsi'); flush(); store = true; }
+      else if (a === 'open') { count('rop'); flush(); }
       else if (a === 'pass') {
-        count(['pp']); var u = o.base + (es ? 'es/' : '') + L.c + '/' + (L.r ? '?d=' + L.r + 'n' + L.k.toString(36) : '');
+        count('pp'); var u = o.base + (es ? 'es/' : '') + L.c + '/' + (L.r ? '?d=' + L.r + 'n' + L.k.toString(36) : '');
         o.share(T('one of these ' + (mx() ? 'people' : 'girls') + ' is fake. can you tell who?', (mx() ? 'uno de estos es falso' : 'una de estas es falsa') + '. ¿sabes quién?'), u, function () { t.textContent = T('Copied. Paste it to a friend 💌', 'Copiado. Pégaselo a alguien 💌'); });
       }
       if (o.act && (a === 'apple' || a === 'play' || a === 'open' || a === 'pass')) { e.preventDefault(); o.act(a); }
     });
     /* back from the store: the button becomes the way into the game, which is how an iPhone learns who sent her */
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && store && got) draw(); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); else if (store && got) draw(); }); window.addEventListener('pagehide', flush);
     root.innerHTML = '<div class="fr"><p class="wait">Who’s Real?</p></div>';
     var seen = false; try { seen = sessionStorage.getItem(KEY + 'o') === '1'; sessionStorage.setItem(KEY + 'o', '1'); } catch (e) {}
-    if (!seen) count(['po'], [['stats/' + day(), ['rc', 'rc_' + (o.ios ? 'i' : o.android ? 'a' : 'o')]]].concat(L.r ? [['ref/' + L.r, ['c']]] : []));
+    if (!seen) { count('rc'); count('rc_' + (o.ios ? 'i' : o.android ? 'a' : 'o')); }
     return load().catch(function () { if (L.c !== HOME) { L.c = HOME; L.plain = true; L.b = 'n'; got = null; return load(); } root.querySelector('.wait').textContent = T('This didn’t load. Try the link again.', 'No cargó. Prueba el link otra vez.'); });
   };
 })();

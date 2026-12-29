@@ -6,11 +6,11 @@
     q: location.search, id: document.body.getAttribute('data-c'), es: document.documentElement.lang === 'es' ? true : null, ios: ios, android: android, base: 'https://whosrealgame.com/f/',
     get: function (id, es) { return fetch('/f/d/' + id + (es ? '.es' : '') + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); },
     face: function (id) { return '/f/g/' + id + '.webp'; },
-    /* each record on its own, so one that the database refuses never takes the others with it. Totals only, nothing about the person */
-    send: function (list) {
-      list.forEach(function (x) {
-        fetch(URL_, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: [{ transform: { document: DOC + '/' + x[0], fieldTransforms: x[1].map(function (k) { return { fieldPath: k, increment: { integerValue: '1' } }; }) } }] }) }).catch(function () {});
-      });
+    /* totals only, nothing about the person. Plain text, as Google's own web library sends it: with a JSON heading the browser first asks
+       permission, and that question gets lost when the page is closing */
+    send: function (doc, keys, told) {
+      fetch(URL_, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ writes: [{ transform: { document: DOC + '/' + doc, fieldTransforms: Object.keys(keys).map(function (k) { return { fieldPath: k, increment: { integerValue: String(keys[k]) } }; }) } }] }) })
+        .then(function (r) { if (told) told(r.status); }, function () { if (told) told(0); });
     },
     share: function (text, url, copied) {
       var copy = function () { navigator.clipboard.writeText(text + ' ' + url).then(copied, function () {}); };
