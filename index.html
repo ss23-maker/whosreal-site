@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o9HOhOUNCaYs3qSRjtFRd/pHvFkYeu+8UbcOj/sTjwI=' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0BRpRYiQWorkM0bE+jp6GleHvNNa5q1IogmjpiF1v2Y=' https://static.cloudflareinsights.com; connect-src https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="art/icon.png">
@@ -183,9 +183,9 @@ a { color: inherit; }
 .ma-swing { transform-box: fill-box; transform-origin: 50% 0%; animation: maswing 3.2s ease-in-out infinite; } @keyframes maswing { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
 .ma-tw { transform-box: fill-box; transform-origin: 50% 50%; animation: matw 2.4s ease-in-out infinite; } .ma-tw.b { animation-delay: 0.8s; } .ma-tw.c { animation-delay: 1.5s; } @keyframes matw { 0%, 100% { transform: scale(0.5); opacity: 0.35; } 50% { transform: scale(1); opacity: 1; } }
 .my-st { font-family: var(--display); font-size: 19px; line-height: 1.25; text-align: center; text-wrap: balance; }
-.my-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.my-who { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .my-who > * { display: flex; flex-direction: column; align-items: center; gap: 5px; border: 0; padding: 0; background: none; color: inherit; font: inherit; font-weight: 900; font-size: 14px; }
-.my-who img { width: 74px; height: 74px; border-radius: 50%; border: 3px solid #F2C14E; background: #F3E8F7; object-fit: cover; object-position: 50% 16%; display: block; }
+.my-who img { width: 88px; height: 88px; border-radius: 50%; border: 3px solid #F2C14E; background: #F3E8F7; object-fit: cover; object-position: 50% 16%; display: block; }
 .my-who button { padding: 12px 4px 10px; border-radius: 20px; background: #FFF7EC; color: #2B1638; box-shadow: 0 4px 0 rgba(48, 22, 74, 0.3); cursor: pointer; transition: transform 0.1s; } .my-who button:hover { transform: translateY(-2px); } .my-who button:active { transform: scale(0.96); }
 .my-who button u { text-decoration: none; padding: 5px 12px; border-radius: 12px; background: #F2C14E; font-size: 12.5px; } .my-who button:disabled { opacity: 0.5; cursor: default; transform: none; } .my-who button:disabled u { background: transparent; }
 .my-go { width: 100%; min-height: 54px; border: 0; border-radius: 20px; background: linear-gradient(#FFDD85, #EDAE3C); box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 5px 0 #9A6A16; color: #2B1638; font-family: var(--display); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; padding: 6px 14px; }
@@ -195,17 +195,21 @@ a { color: inherit; }
 .my-q { padding: 10px 14px; border-radius: 18px; background: #3B2259; border: 2px solid #F2C14E; font-weight: 800; font-size: 14.5px; line-height: 1.3; text-align: center; text-wrap: balance; }
 .my-m { display: grid; grid-template-columns: 42px 1fr; gap: 8px; align-items: end; text-align: left; width: 100%; border: 0; padding: 0; background: none; font: inherit; color: #2B1638; }
 .my-m[hidden] { display: none; } .my-m > img { width: 42px; height: 42px; border-radius: 50%; border: 2.5px solid #F2C14E; background: #F3E8F7; object-fit: cover; object-position: 50% 16%; }
-.my-m .nm { color: #FFF6EA; } .my-m .bub { background: #FFF7EC; color: #2B1638; display: inline-block; box-shadow: 0 2px 0 rgba(48, 22, 74, 0.22); } .my-m .pic { display: block; width: 132px; height: 132px; border-radius: 16px; border: 3px solid #fff; margin-bottom: 6px; object-fit: cover; }
-.my-m.me { display: flex; flex-direction: column; align-items: flex-end; } .my-m.me[hidden] { display: none; } .my-m.me .bub { background: #F2C14E; border-radius: 20px 20px 6px 20px; }
+.my-m .nm { color: #FFF6EA; } .my-m .bub { background: #FFF7EC; color: #2B1638; display: inline-block; box-shadow: 0 2px 0 rgba(48, 22, 74, 0.22); } .my-m.me { display: flex; flex-direction: column; align-items: flex-end; } .my-m.me[hidden] { display: none; } .my-m.me .bub { background: #F2C14E; border-radius: 20px 20px 6px 20px; }
 .my-m.in { animation: myin 0.28s cubic-bezier(0.2, 1.4, 0.4, 1); } @keyframes myin { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
 .my-feed { display: flex; flex-direction: column; gap: 10px; }
-button.my-m { padding: 9px 11px; border-radius: 20px; background: #FFF7EC; box-shadow: 0 3px 0 rgba(48, 22, 74, 0.25); cursor: pointer; } button.my-m .nm { color: #6F5A80; } button.my-m .bub { background: #F3E8F7; box-shadow: none; } @media (hover: hover) { button.my-m:hover { background: #FBE9BD; } } button.my-m:active { transform: scale(0.98); }
 .my-tip { padding: 9px 13px; border-radius: 16px; background: rgba(43, 22, 56, 0.32); font-weight: 800; font-size: 14px; line-height: 1.35; text-align: center; text-wrap: balance; }
 .my-link { align-self: center; border: 0; background: none; color: #FFF6EA; font: inherit; font-weight: 900; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 6px 10px; min-height: 40px; }
-.my-stars { display: flex; justify-content: center; gap: 6px; } .my-stars svg { width: 38px; height: 38px; fill: rgba(255, 255, 255, 0.28); } .my-stars svg.on { fill: #FFD85C; stroke: #9A6A16; stroke-width: 0.8; animation: mypop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) backwards; } .my-stars svg:nth-child(2) { animation-delay: 0.14s; } .my-stars svg:nth-child(3) { animation-delay: 0.28s; } @keyframes mypop { from { transform: scale(0); } }
-.my-card { padding: 12px 13px; border-radius: 20px; background: #FFF7EC; color: #2B1638; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 0 rgba(48, 22, 74, 0.25); } .my-card .nm { color: #6F5A80; } .my-card .bub { background: #F3E8F7; box-shadow: none; } .my-card .bub.hl { background: #FFE89A; box-shadow: inset 0 0 0 2px #F2C14E; } .my-card p { font-weight: 700; font-size: 14px; line-height: 1.38; } .my-card small { font-weight: 900; font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #7A4FC0; }
+.my-lock { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 14px; border-radius: 20px; border: 2px dashed rgba(242, 193, 78, 0.75); background: rgba(43, 22, 56, 0.28); overflow: hidden; }
+.my-lock i { display: block; height: 38px; border-radius: 18px 18px 18px 6px; background: #FFF7EC; opacity: 0.5; filter: blur(5px); } .my-lock i:nth-child(2) { width: 78%; } .my-lock i:nth-child(3) { width: 62%; align-self: flex-end; background: #F2C14E; border-radius: 18px 18px 6px 18px; }
+.my-lock b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 400; font-size: 19px; color: #FFF6EA; text-shadow: 0 2px 8px rgba(43, 22, 56, 0.8); }
 .my-foot { text-align: center; font-weight: 800; font-size: 12.5px; color: #F3E6F7; }
-@media (prefers-reduced-motion: reduce) { .ma-swing, .ma-tw, .my-go.ring, .my-m.in, .my-stars svg.on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ma-swing, .ma-tw, .my-go.ring, .my-m.in { animation: none; } }
+/* the Mysteries news */
+.newm { margin-top: 8px; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 28px; border: 4px solid #F2C14E; box-shadow: 0 6px 0 var(--hard); background: linear-gradient(110deg, #6E4E9C, #9A68A4); color: #FFF6EA; }
+.newm .xt b { color: #FFF6EA; } .newm .xt span { color: #F3E6F7; } .newm .xc { background: #F2C14E; color: #2B1638; box-shadow: none; }
+.newa { display: flex; flex: none; gap: 6px; } .newa svg { width: 58px; height: 58px; border-radius: 16px; border: 2.5px solid #F2C14E; background: #4B2F7A; display: block; }
+@media (max-width: 820px) { .newm { flex-wrap: wrap; gap: 12px; } }
 /* phone-only join bar that appears once the top button is scrolled away */
 .joinbar { display: none; }
 .linkbtn { border: 0; background: none; font: inherit; font-weight: 900; color: var(--lav-ink); text-decoration: underline; cursor: pointer; padding: 8px; }
@@ -307,7 +311,6 @@ footer a { font-weight: 900; }
 }
 @media (max-width: 420px) { .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); } .faces span:nth-child(n+13) { display: none; } .socials { grid-template-columns: 1fr; } }
 /* Update 1.5: the Holiday Drama Week banner (shown by the script from now until Dec 27), what's new, and the story line */
-.xmas { margin-top: 8px; display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 28px; border: 4px solid #fff; box-shadow: 0 6px 0 var(--hard); background: var(--mint); color: var(--green); }
 .xf { flex: none; display: flex; }
 .xf img { width: 52px; height: 64px; object-fit: cover; border-radius: 16px; border: 3px solid #fff; background: #fff; box-shadow: 0 3px 0 var(--hard); }
 .xf img + img { margin-left: -14px; }
@@ -321,7 +324,7 @@ footer a { font-weight: 900; }
 .nw h3 { font-size: 19px; }
 .nw p { font-weight: 700; color: var(--muted); font-size: 14.5px; }
 .story { margin-top: 14px; font-weight: 800; }
-@media (max-width: 820px) { .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nw:last-child { grid-column: 1 / -1; } .xmas { flex-wrap: wrap; gap: 12px; } .xt { flex: 1 1 100%; order: 2; } .xc { margin-left: auto; } }
+@media (max-width: 820px) { .news { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nw:last-child { grid-column: 1 / -1; } .xt { flex: 1 1 100%; order: 2; } .xc { margin-left: auto; } }
 @media (max-width: 420px) { .xt b { font-size: 20px; } }
 </style>
 </head>
@@ -365,10 +368,10 @@ footer a { font-weight: 900; }
     </div>
   </div>
 
-  <div class="wrap"><div class="xmas" id="xmas" hidden>
-    <div class="xf" aria-hidden="true"><img src="art/x/tatum.webp" alt=""><img src="art/x/nyla.webp" alt=""><img src="art/x/savannah.webp" alt=""></div>
-    <div class="xt"><b>🎄 Holiday Drama Week</b><span>Three holiday group chats, Dec 19 to 27. Two of them are gone when the week ends.</span></div>
-    <span class="xc" id="xmasc">Starts Dec 19</span>
+  <div class="wrap"><div class="newm">
+    <div class="newa" aria-hidden="true"><svg viewBox="208 6 186 186" aria-hidden="true"><rect width="400" height="200" fill="#4B2F7A"/><ellipse cx="300" cy="92" rx="128" ry="112" fill="#FFDD85" opacity="0.2"/><rect y="168" width="400" height="32" fill="#3A2262"/><g stroke="#3A2262" stroke-width="3"><rect x="230" y="40" width="46" height="126" rx="6" fill="#6C4AA6"/><rect x="326" y="40" width="46" height="126" rx="6" fill="#6C4AA6"/><rect x="278" y="40" width="46" height="126" rx="6" fill="#2A1846"/></g><rect class="ma-glow" x="280" y="42" width="12" height="122" rx="3" fill="#FFDD85"/><path d="M292 40l30 5v116l-30 5z" fill="#8A66C4" stroke="#3A2262" stroke-width="3" stroke-linejoin="round"/><g stroke="#3A2262" stroke-width="2.5" stroke-linecap="round"><path d="M240 54h26M240 62h26M240 70h26M336 54h26M336 62h26M336 70h26M299 58h16M299 66h16"/></g><rect x="264" y="100" width="5" height="16" rx="2.5" fill="#F2C14E"/><rect x="360" y="100" width="5" height="16" rx="2.5" fill="#F2C14E"/><g class="ma-swing"><path d="M301 108v-7a6 6 0 0 1 12 0v7" fill="none" stroke="#F2C14E" stroke-width="3.5" stroke-linecap="round"/><rect x="297" y="107" width="20" height="16" rx="4" fill="#F2C14E"/><circle cx="307" cy="115" r="2.4" fill="#3A2262"/></g><g transform="rotate(-6 252 128)"><rect x="240" y="116" width="26" height="24" rx="2" fill="#FFF6EA"/><rect x="247" y="112" width="12" height="7" rx="1.5" fill="#FF6FAE" opacity="0.9"/><path d="M245 126h16M245 131h11" stroke="#B79BCB" stroke-width="1.8" stroke-linecap="round"/></g></svg><svg viewBox="208 6 186 186" aria-hidden="true"><rect width="400" height="200" fill="#4B2F7A"/><ellipse cx="300" cy="92" rx="128" ry="112" fill="#FFDD85" opacity="0.2"/><rect y="168" width="400" height="32" fill="#3A2262"/><rect x="212" y="26" width="176" height="5" rx="2.5" fill="#F2C14E"/><path d="M300 30v12" stroke="#F2C14E" stroke-width="4" stroke-linecap="round"/><path d="M270 62L300 44L330 62" fill="none" stroke="#FFF6EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M284 58h8l8 13 8-13h8l-4 42 28 60q-40 13-80 0l28-60z" fill="#E8344E"/><path d="M290 104l-22 54q8 4 16 5l14-59z" fill="#FFFFFF" opacity="0.16"/><rect x="288" y="97" width="24" height="6" rx="2" fill="#B81E3A"/><g class="ma-swing"><path d="M312 100l10 18" stroke="#FFF6EA" stroke-width="2"/><rect x="315" y="116" width="16" height="22" rx="3" fill="#FFF6EA"/><circle cx="323" cy="121" r="2" fill="#F2C14E"/><path d="M319 128h8M319 132h6" stroke="#B79BCB" stroke-width="1.6" stroke-linecap="round"/></g></svg><svg viewBox="208 6 186 186" aria-hidden="true"><rect width="400" height="200" fill="#4B2F7A"/><ellipse cx="300" cy="92" rx="128" ry="112" fill="#FFDD85" opacity="0.2"/><rect y="168" width="400" height="32" fill="#3A2262"/><g fill="#FFF6EA"><circle cx="262" cy="60" r="11"/><circle cx="262" cy="88" r="21"/><path d="M230 168q0-52 32-52t32 52z"/></g><path d="M262 70l-11-7v14zM262 70l11-7v14z" fill="#FF6FAE"/><circle cx="262" cy="70" r="3" fill="#E0127F"/><g class="ma-glow" fill="none" stroke="#FFD978" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"><circle cx="330" cy="60" r="11"/><circle cx="330" cy="88" r="21"/><path d="M298 168q0-52 32-52t32 52"/></g><path d="M330 70l-11-7v14zM330 70l11-7v14z" fill="#FF6FAE"/><circle cx="330" cy="70" r="3" fill="#E0127F"/></svg></div>
+    <div class="xt"><b>New: Mysteries 🔍</b><span>Something happened to you, and one of your friends did it. Read the chat, accuse her, then prove it.</span></div>
+    <span class="xc">Out now</span>
   </div></div>
 
   <section class="wrap" aria-labelledby="how">
@@ -467,13 +470,6 @@ footer a { font-weight: 900; }
 <script>
 (function () {
   // Seven real first rounds from the game's cases. Each visitor gets 3 of them, picked at random, one per play.
-  // Holiday Drama Week (Dec 19 to 27, the phone's own date like the game): "Starts Dec 19" before it, "On now" during it, gone after.
-  (function () {
-    var d = new Date(), y = d.getFullYear(), md = (d.getMonth() + 1) * 100 + d.getDate(), x = document.getElementById('xmas');
-    if (y !== 2026 || md > 1227 || md < 1201) return;
-    if (md >= 1219) document.getElementById('xmasc').textContent = 'On now · ends Dec 27';
-    x.hidden = false;
-  })();
   var CHATS = [
     { name: 'Sleepover group chat 🛏️', me: 'hosting a sleepover this weekend!! what does everyone want to do? 🛏️', girls: [
       { id: 'riley', name: 'Riley', tint: '#F9C6DA', role: 'g', text: 'pillow fort and junk food. I’ll bring blankets 🧸', title: 'The Pillow Fort Architect', why: 'Real. Kind, loyal and the last one awake talking. Keep her.' },
@@ -578,54 +574,44 @@ footer a { font-weight: 900; }
     });
     io.observe(document.getElementById('getit')); io.observe(document.getElementById('get')); io.observe(document.getElementById('play'));
   }
-  /* The Dress, one of the game's real mysteries: the first round everyone sees. Read three scenes, accuse one girl, tap the message
-     that proves it. It counts as one of the 3 free rounds; after it the phone goes on to the group chats. */
+  /* The Locker, the first mystery in the game (it opens after two cases): the first round everyone sees. It stops right before the last
+     scene: she makes a guess, and the rest is in the game. It counts as one of the 3 free rounds; after it come the group chats. */
   var MY = {
-    cast: { diana: 'Diana', bailey: 'Bailey', chae: 'Chae' }, who: 'chae', proof: '2.1',
+    cast: { kendall: 'Kendall', sofia: 'Sofia' },
     scenes: [
-      { q: 'You show them the dress. Tags on. You haven’t tried it on yet.', m: [
-        ['bailey', 'oh my god I’m OBSESSED. can I borrow it after you??'],
-        ['diana', 'don’t let anyone wear it before you do 🥺'],
-        ['chae', 'red is so your colour. you’re going to look amazing']] },
-      { q: 'Diana had your spare key all week to feed your cat. Now your silver heels are missing.', m: [
-        ['diana', 'your heels? under your bed. I saw them when I fed Mochi', 'dress-heels', 'Silver heels under a bed, next to a cat toy'],
-        ['bailey', 'those heels with that dress?? stunning. I tried that brand once, it runs so small'],
-        ['chae', 'come on, go get ready. we’re going to be late!']] },
-      { q: 'You step into the dress for the very first time.', m: [
-        ['diana', 'wait wait let me film this 🎥'],
-        ['chae', 'breathe in at the waist. the zip sticks there'],
-        ['bailey', 'ok give us a twirl!!'],
-        ['me', 'it’s stuck. right at the waist 😳', 'dress-zip', 'The back of the red dress, the zip stuck at the waist']] }],
-    why: 'You had never zipped it up. Chae knew exactly where the zip sticks, because she had already worn it.',
-    bait: { bailey: 'Bailey only knew the brand runs small. Not this zip.', diana: 'Diana was in your room to feed Mochi. That’s how she saw the heels.' },
-    confess: ['ok. I tried it on last week when you were out 😔', 'I only wanted to see it on me. I’m so sorry'],
-    art: '<svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#4B2F7A"/><ellipse cx="300" cy="92" rx="128" ry="112" fill="#FFDD85" opacity="0.2"/><rect y="168" width="400" height="32" fill="#3A2262"/><rect x="212" y="26" width="176" height="5" rx="2.5" fill="#F2C14E"/><path d="M300 30v12" stroke="#F2C14E" stroke-width="4" stroke-linecap="round"/><path d="M270 62L300 44L330 62" fill="none" stroke="#FFF6EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M284 58h8l8 13 8-13h8l-4 42 28 60q-40 13-80 0l28-60z" fill="#E8344E"/><path d="M290 104l-22 54q8 4 16 5l14-59z" fill="#FFFFFF" opacity="0.16"/><rect x="288" y="97" width="24" height="6" rx="2" fill="#B81E3A"/><g class="ma-swing"><path d="M312 100l10 18" stroke="#FFF6EA" stroke-width="2"/><rect x="315" y="116" width="16" height="22" rx="3" fill="#FFF6EA"/><circle cx="323" cy="121" r="2" fill="#F2C14E"/><path d="M319 128h8M319 132h6" stroke="#B79BCB" stroke-width="1.6" stroke-linecap="round"/></g><path class="ma-tw" fill="#FFE9A8" d="M238 63Q238 72 247 72Q238 72 238 81Q238 72 229 72Q238 72 238 63Z"/><path class="ma-tw b" fill="#FFE9A8" d="M362 53Q362 60 369 60Q362 60 362 67Q362 60 355 60Q362 60 362 53Z"/><path class="ma-tw c" fill="#FFE9A8" d="M356 128Q356 134 362 134Q356 134 356 140Q356 134 350 134Q356 134 356 128Z"/></svg>' };
-  var phone = document.getElementById('play'), myst = document.getElementById('myst'), my = null, MYKEY = 'wr_demo_myst', STAR = '<path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/>';
+      { q: 'Morning. You tape a photo booth strip of you and Kendall inside your locker door.', m: [
+        ['sofia', 'omg the third one 😭 Kendall you’re literally mid-sneeze'],
+        ['kendall', 'DELETE THAT. I mean it. take it down 😤'],
+        ['me', 'never. it’s my favourite one 😂'],
+        ['sofia', 'ok unrelated but I dreamt about your headphones last night 🎧 the white ones']] },
+      { q: 'Lunch. You’re in the library. Sofia is by the lockers.', m: [
+        ['sofia', 'I’m at the lockers btw, waiting for Mia'],
+        ['kendall', 'art room till the bell, don’t wait for me'],
+        ['sofia', 'if you changed your code what would the new one be? 🤔']] }],
+    last: 'After school. It’s pouring. Your umbrella is gone. And something else.',
+    art: '<svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#4B2F7A"/><ellipse cx="300" cy="92" rx="128" ry="112" fill="#FFDD85" opacity="0.2"/><rect y="168" width="400" height="32" fill="#3A2262"/><g stroke="#3A2262" stroke-width="3"><rect x="230" y="40" width="46" height="126" rx="6" fill="#6C4AA6"/><rect x="326" y="40" width="46" height="126" rx="6" fill="#6C4AA6"/><rect x="278" y="40" width="46" height="126" rx="6" fill="#2A1846"/></g><rect class="ma-glow" x="280" y="42" width="12" height="122" rx="3" fill="#FFDD85"/><path d="M292 40l30 5v116l-30 5z" fill="#8A66C4" stroke="#3A2262" stroke-width="3" stroke-linejoin="round"/><g stroke="#3A2262" stroke-width="2.5" stroke-linecap="round"><path d="M240 54h26M240 62h26M240 70h26M336 54h26M336 62h26M336 70h26M299 58h16M299 66h16"/></g><rect x="264" y="100" width="5" height="16" rx="2.5" fill="#F2C14E"/><rect x="360" y="100" width="5" height="16" rx="2.5" fill="#F2C14E"/><g class="ma-swing"><path d="M301 108v-7a6 6 0 0 1 12 0v7" fill="none" stroke="#F2C14E" stroke-width="3.5" stroke-linecap="round"/><rect x="297" y="107" width="20" height="16" rx="4" fill="#F2C14E"/><circle cx="307" cy="115" r="2.4" fill="#3A2262"/></g><g transform="rotate(-6 252 128)"><rect x="240" y="116" width="26" height="24" rx="2" fill="#FFF6EA"/><rect x="247" y="112" width="12" height="7" rx="1.5" fill="#FF6FAE" opacity="0.9"/><path d="M245 126h16M245 131h11" stroke="#B79BCB" stroke-width="1.8" stroke-linecap="round"/></g><path class="ma-tw" fill="#FFE9A8" d="M216 55Q216 62 223 62Q216 62 216 69Q216 62 209 62Q216 62 216 55Z"/><path class="ma-tw b" fill="#FFE9A8" d="M384 144Q384 150 390 150Q384 150 384 156Q384 150 378 150Q384 150 384 144Z"/></svg>' };
+  var phone = document.getElementById('play'), myst = document.getElementById('myst'), my = null, MYKEY = 'wr_demo_myst';
   var droid = /Android/i.test(navigator.userAgent || ''), calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   function mystSeen() { try { return localStorage.getItem(MYKEY) === '1'; } catch (e) { return false; } }
   function face(id) { return '<img src="art/' + id + '.webp" alt="">'; }
-  function mystMsg(x, key, tap) {
-    var pic = x[2] ? '<img class="pic" src="art/my/' + x[2] + '.webp" alt="' + x[3] + '">' : '';
-    if (x[0] === 'me') return '<div class="my-m me" hidden>' + pic + '<div class="bub">' + x[1] + '</div></div>';
-    return (tap ? '<button type="button" class="my-m" data-proof="' + key + '">' : '<div class="my-m" hidden>') + face(x[0]) + '<div class="mid"><div class="nm">' + MY.cast[x[0]] + '</div>' + (tap ? '' : pic) + '<div class="bub">' + x[1] + '</div></div>' + (tap ? '</button>' : '</div>');
+  function mystMsg(x) {
+    if (x[0] === 'me') return '<div class="my-m me" hidden><div class="bub">' + x[1] + '</div></div>';
+    return '<div class="my-m" hidden>' + face(x[0]) + '<div class="mid"><div class="nm">' + MY.cast[x[0]] + '</div><div class="bub">' + x[1] + '</div></div></div>';
   }
+  function mystDots(n) { return '<div class="my-dots" aria-hidden="true">' + [0, 1, 2].map(function (k) { return '<i' + (k <= n ? ' class="on"' : '') + '></i>'; }).join('') + '</div>'; }
   function mystTop() { var r = phone.getBoundingClientRect(); if (r.top < 0) window.scrollBy({ top: r.top - 56, behavior: calm ? 'auto' : 'smooth' }); }
   function mystShow() {
     var h = '', ids = Object.keys(MY.cast);
     clearTimeout(my.t);
-    if (my.at === 'cover') h = '<div class="my-cov">' + MY.art + '<i>🔍 Mystery</i><b>The<br>Dress</b></div><div class="my-st">Your New Year’s Eve dress still has the tags on. Someone already wore it.</div>'
-      + '<div class="my-who">' + ids.map(function (k) { return '<span>' + face(k) + MY.cast[k] + '</span>'; }).join('') + '</div><button type="button" class="my-go ring" data-my="start">Find out who</button>';
-    else if (my.at === 'read') { var sc = MY.scenes[my.n]; h = '<div class="my-dots" aria-hidden="true">' + MY.scenes.map(function (x, k) { return '<i' + (k <= my.n ? ' class="on"' : '') + '></i>'; }).join('') + '</div><div class="my-q">' + sc.q + '</div><div class="my-feed">'
-      + sc.m.map(function (x) { return mystMsg(x); }).join('') + '</div><button type="button" class="my-go" data-my="next">' + (my.n < 2 ? 'Next' : 'I know who did it') + '</button>'; }
-    else if (my.at === 'pick') h = '<h3>' + (my.wrong ? 'Not ' + MY.cast[my.wrong] + '. <em>One more guess</em>' : 'Who wore <em>your dress?</em>') + '</h3>' + (my.wrong ? '<div class="my-tip">💡 ' + MY.bait[my.wrong] + '</div>' : '')
-      + '<div class="my-who">' + ids.map(function (k) { return '<button type="button" data-pick="' + k + '"' + (k === my.wrong ? ' disabled' : '') + '>' + face(k) + MY.cast[k] + '<u>' + (k === my.wrong ? 'Not her' : 'Accuse') + '</u></button>'; }).join('') + '</div><button type="button" class="my-link" data-my="again">Read the chat again</button>';
-    else if (my.at === 'proof') { h = '<h3>It was Chae. <em>Prove it</em></h3><div class="my-tip">📌 Tap the one message that gives her away.</div><div class="my-feed">';
-      MY.scenes.forEach(function (sc, si) { sc.m.forEach(function (x, mi) { if (x[0] === MY.who) h += mystMsg(x, si + '.' + mi, true); }); }); h += '</div>'; }
-    else { var left = Math.max(0, MAX - used()), n = my.stars;
-      h = '<div class="my-stars" role="img" aria-label="' + n + ' out of 3 stars">' + [0, 1, 2].map(function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (k < n ? ' class="on"' : '') + '>' + STAR + '</svg>'; }).join('') + '</div><h3>' + (n ? 'You caught Chae' + (n === 3 ? ' 🎉' : '') : 'Chae <em>got away with it</em>') + '</h3>'
-      + '<div class="my-card"><small>The proof</small><div class="my-m">' + face(MY.who) + '<div class="mid"><div class="nm">Chae</div><div class="bub hl">' + MY.scenes[2].m[1][1] + '</div></div></div><p>' + MY.why + '</p></div>'
-      + '<div class="my-card"><small>Chae sent you a message</small>' + MY.confess.map(function (t) { return '<div><div class="bub">' + t + '</div></div>'; }).join('') + '</div>'
-      + '<a class="my-go" href="' + (droid ? 'https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal&referrer=utm_source%3Dwhosrealgame.com%26utm_medium%3Dwebsite%26utm_content%3Dmystery' : 'https://apps.apple.com/app/id6841280035') + '" target="_blank" rel="noopener noreferrer">Play more in the game</a><div class="my-foot">Free on the App Store and Google Play 🎮</div>'
+    if (my.at === 'cover') h = '<div class="my-cov">' + MY.art + '<i>🔍 Mystery</i><b>The<br>Locker</b></div><div class="my-st">Only two friends know your locker code. Your headphones just disappeared.</div>'
+      + '<div class="my-who">' + ids.map(function (k) { return '<span>' + face(k) + MY.cast[k] + '</span>'; }).join('') + '</div><button type="button" class="my-go ring" data-my="start">Open the chat</button>';
+    else if (my.at === 'read') { var sc = MY.scenes[my.n]; h = mystDots(my.n) + '<div class="my-q">' + sc.q + '</div><div class="my-feed">' + sc.m.map(mystMsg).join('') + '</div><button type="button" class="my-go" data-my="next">Next</button>'; }
+    else if (my.at === 'pick') h = mystDots(2) + '<div class="my-q">' + MY.last + '</div><h3>Who do you think <em>it is so far?</em></h3>'
+      + '<div class="my-who">' + ids.map(function (k) { return '<button type="button" data-pick="' + k + '">' + face(k) + MY.cast[k] + '<u>Accuse</u></button>'; }).join('') + '</div><button type="button" class="my-link" data-my="again">Read the chat again</button>';
+    else { var left = Math.max(0, MAX - used());
+      h = '<h3>You said ' + MY.cast[my.pick] + '. <em>Were you right?</em></h3><div class="my-lock" aria-hidden="true"><i></i><i></i><i></i><b>🔒 The last scene</b></div>'
+      + '<div class="my-tip">See what else went missing, then prove who took it. The Locker is free in the game and opens after your first 2 cases.</div>'
+      + '<a class="my-go ring" href="' + (droid ? 'https://play.google.com/store/apps/details?id=com.sportspheremedia.whosreal&referrer=utm_source%3Dwhosrealgame.com%26utm_medium%3Dwebsite%26utm_content%3Dmystery' : 'https://apps.apple.com/app/id6841280035') + '" target="_blank" rel="noopener noreferrer">Finish it in the game</a><div class="my-foot">' + (droid ? 'Free on Google Play 🎮 Mysteries are still rolling out on Android, so yours may take a few days.' : 'Free on the App Store and Google Play 🎮') + '</div>'
       + (left ? '<button type="button" class="my-link" data-my="chats">Next round: spot the fake (' + left + ' left)</button>' : ''); }
     myst.innerHTML = h; phone.classList.toggle('going', my.at !== 'cover');
     if (my.at === 'read') mystFeed();
@@ -636,10 +622,10 @@ footer a { font-weight: 900; }
     if (calm) { L.forEach(function (x) { x.hidden = false; }); return; }
     (function step(first) { var x = L.shift(); if (!x) return; my.t = setTimeout(function () { x.hidden = false; x.classList.add('in'); step(); }, first ? 350 : 1000); })(true);
   }
-  function mystEnd(n) { my.stars = n; my.at = 'end'; if (!mystSeen()) { mem = used() + 1; setPlays(mem); } try { localStorage.setItem(MYKEY, '1'); } catch (e) {} mystShow(); mystTop(); }
+  function mystEnd(id) { my.pick = id; my.at = 'end'; if (!mystSeen()) { mem = used() + 1; setPlays(mem); } try { localStorage.setItem(MYKEY, '1'); } catch (e) {} mystShow(); mystTop(); }
   function mystOpen() {
-    my = { at: 'cover', n: 0 }; phone.classList.add('my'); phone.setAttribute('aria-label', 'Playable mystery'); document.getElementById('try').textContent = 'Try it! Who did it?';
-    document.getElementById('phname').textContent = 'The Dress'; document.getElementById('phsub').textContent = 'mystery · 3 suspects';
+    my = { at: 'cover', n: 0 }; phone.classList.add('my'); phone.setAttribute('aria-label', 'Playable mystery'); document.getElementById('try').textContent = 'New! Try a mystery 🔍';
+    document.getElementById('phname').textContent = 'The Locker 🔐'; document.getElementById('phsub').textContent = 'mystery · 2 suspects';
     document.getElementById('phstack').innerHTML = Object.keys(MY.cast).map(face).join(''); mystShow();
   }
   function mystClose() {
@@ -648,13 +634,11 @@ footer a { font-weight: 900; }
   }
   myst.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || !my) return;
-    var act = b.getAttribute('data-my'), who = b.getAttribute('data-pick'), pr = b.getAttribute('data-proof');
-    if (act === 'next') { var L = myst.querySelectorAll('.my-m[hidden]'); if (L.length) { clearTimeout(my.t); for (var i = 0; i < L.length; i++) { L[i].hidden = false; L[i].classList.add('in'); } return; } if (my.n < 2) my.n++; else my.at = 'pick'; }
-    else if (act === 'start') { my.at = 'read'; my.n = 0; }
-    else if (act === 'again') { my.at = 'read'; my.n = 0; }
+    var act = b.getAttribute('data-my'), who = b.getAttribute('data-pick');
+    if (act === 'next') { var L = myst.querySelectorAll('.my-m[hidden]'); if (L.length) { clearTimeout(my.t); for (var i = 0; i < L.length; i++) { L[i].hidden = false; L[i].classList.add('in'); } return; } if (my.n < 1) my.n++; else my.at = 'pick'; }
+    else if (act === 'start' || act === 'again') { my.at = 'read'; my.n = 0; }
     else if (act === 'chats') { mystClose(); draw(); mystTop(); return; }
-    else if (who) { if (who === MY.who) { if (my.wrong) { mystEnd(1); return; } my.at = 'proof'; } else if (my.wrong) { mystEnd(0); return; } else my.wrong = who; }
-    else if (pr) { mystEnd(pr === MY.proof ? 3 : 2); return; }
+    else if (who) { mystEnd(who); return; }
     else return;
     mystShow(); mystTop();
   });
