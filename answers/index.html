@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="/art/icon.png">
+<title>Who's Real? The answers to our videos</title>
+<meta name="description" content="Saw one of our videos and need to know who it was? Find it here, take a guess and see the clue.">
+<meta name="apple-itunes-app" content="app-id=6841280035">
+<meta property="og:title" content="So who was it?">
+<meta property="og:description" content="The answers to every Who’s Real? video. Take a guess first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whosrealgame.com/answers/">
+<meta property="og:image" content="https://whosrealgame.com/art/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bagel Fat One';font-weight:400;font-display:swap;src:url(/fonts/bagel.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(/fonts/nunito-700.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(/fonts/nunito-800.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url(/fonts/nunito-900.woff2) format('woff2')}
+:root{--bg:#FFF0F6;--check:rgba(255,79,163,.075);--card:#FFF;--ink:#3B1140;--muted:#6A3F68;--pink:#D81B79;--soft:#FFE1EE;--top:#FF5AAE;--bot:#E3157C;--edge:#A80E5A;--hard:rgba(176,15,94,.16);--mint:#CDF3E0;--mint-ink:#0B6B49;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:linear-gradient(90deg,var(--check) 50%,transparent 50%),linear-gradient(var(--check) 50%,transparent 50%);background-size:40px 40px;color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+h1,h2,.logo,.cta{font-family:'Bagel Fat One','Arial Rounded MT Bold',sans-serif;font-weight:400}
+.logo{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-size:22px}.logo img{width:40px;height:40px;border-radius:12px;box-shadow:0 3px 0 var(--hard)}.logo em{font-style:normal;color:var(--pink)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pill{border:0;border-radius:18px;background:var(--card);padding:8px 15px;min-height:40px;box-shadow:0 3px 0 var(--hard);font-weight:900;font-size:14px}
+h1{margin:0 0 6px;font-size:34px;line-height:1.05;text-wrap:balance}h2{margin:0;font-size:27px;line-height:1.1;text-wrap:balance;text-align:center}
+.sub{margin:0 0 14px;color:var(--muted)}
+#q{width:100%;border:3px solid #fff;border-radius:20px;padding:12px 16px;background:var(--card);box-shadow:0 4px 0 var(--hard);font-size:16px;margin-bottom:14px;-webkit-appearance:none;appearance:none}
+#list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.v{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:3px solid #fff;border-radius:22px;background:var(--card);padding:11px 13px;box-shadow:0 4px 0 var(--hard)}
+.v i{flex:none;width:46px;height:46px;border-radius:15px;background:var(--soft);display:grid;place-items:center;font-size:24px;font-style:normal}
+.v span{min-width:0;flex:1}.v b{display:block;font-weight:900;line-height:1.2}.v small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v u{flex:none;text-decoration:none;width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-weight:900;color:var(--muted)}.v u.ok{background:var(--mint);color:var(--mint-ink)}.v u.no{background:var(--soft);color:var(--pink)}
+.none{text-align:center;color:var(--muted);padding:12px}
+#one{background:var(--card);border-radius:30px;padding:22px 18px 18px;box-shadow:0 7px 0 var(--hard);display:grid;gap:12px;justify-items:center}#one[hidden],#all[hidden]{display:none}
+.em{font-size:48px;line-height:1}.ask{margin:0;color:var(--muted);text-align:center}
+.names{display:grid;gap:10px;width:100%}.names button{display:flex;align-items:center;gap:13px;border:3px solid var(--soft);border-radius:20px;background:#fff;padding:10px 13px;min-height:56px;text-align:left;font-weight:900;font-size:18px}.names button:active{background:var(--soft)}
+.names i{flex:none;width:33px;height:33px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px}
+.said{margin:0;padding:3px 16px;border-radius:16px;font-weight:900;font-size:15px}.said.ok{background:var(--mint);color:var(--mint-ink)}.said.no{background:var(--soft);color:var(--pink)}
+.why{margin:0;font-size:17px;background:var(--bg);border-radius:20px;padding:14px 16px;width:100%}
+.next{margin:6px 0 0;font-family:'Bagel Fat One',sans-serif;font-weight:400;font-size:20px;line-height:1.15;text-align:center;text-wrap:balance}
+.stores{display:grid;gap:10px;width:100%}.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:30px;color:#fff;text-decoration:none;font-size:21px;background:linear-gradient(var(--top),var(--bot));box-shadow:0 5px 0 var(--edge);text-shadow:0 1px 0 rgba(0,0,0,.18)}.cta.ios{background:linear-gradient(#5A2263,#35103B);box-shadow:0 5px 0 #1F0823}
+.fine{margin:0;color:var(--muted);font-size:14px;text-align:center}
+.link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-weight:900;color:var(--pink);min-height:44px;padding:0 12px}
+footer{margin-top:34px;text-align:center;font-size:14px;color:var(--muted)}footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<header><a class="logo" href="/"><img src="/art/icon.png" alt="" width="40" height="40"><span>Who’s <em>Real?</em></span></a><button class="pill" id="lang" type="button">Español</button></header>
+<section id="all">
+<h1 data-t="h">Saw the video? Here’s who it was.</h1>
+<p class="sub" data-t="s">Pick your video, take a guess, see the clue.</p>
+<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="A name or a word from it" aria-label="Search the videos">
+<ul id="list"><li><button class="v" type="button"><i>💅</i><span><b>One of them is a pick me</b><small>Reese, Bria, Kaia</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🎡</i><span><b>Her ex is texting you. Which lie works?</b><small>He posted it, You told me, Libby’s brother told me</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🎳</i><span><b>One of them is two-faced</b><small>Leah, Autumn, Zuri</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🎄</i><span><b>All 3 say they bought your ticket home</b><small>Hazel, Noelle, Willa</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🚗</i><span><b>One of them has a boyfriend</b><small>Tatum, Skye, Brielle</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🍲</i><span><b>Your mom is paying one of them to be your friend</b><small>Blair, Summer, Nyla</small></span><u>›</u></button></li><li><button class="v" type="button"><i>📖</i><span><b>One of them posted your diary</b><small>Blair, Piper, Kate</small></span><u>›</u></button></li><li><button class="v" type="button"><i>💚</i><span><b>Only one of them likes you for you</b><small>Lexi, Gia, Carly</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🎓</i><span><b>One of them turned down your dream school</b><small>Sutton, Dani, Kiara, Nora</small></span><u>›</u></button></li><li><button class="v" type="button"><i>💸</i><span><b>One of them liked you before the money</b><small>Aria, Cleo, June, Nikki, Remi</small></span><u>›</u></button></li><li><button class="v" type="button"><i>📸</i><span><b>Your ex is dating one of your besties</b><small>Juno, Esme, Tia</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🥤</i><span><b>One of them is your friend for a bet</b><small>Ava, Lila, Remy</small></span><u>›</u></button></li><li><button class="v" type="button"><i>📿</i><span><b>One of them is selling the bracelet you made her</b><small>Sienna, Riley, Jada, Maddie</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🚽</i><span><b>You told 4 friends who you like. Now it’s on the bathroom wall</b><small>Kendall, Imani, Emi, Sofia</small></span><u>›</u></button></li><li><button class="v" type="button"><i>💘</i><span><b>Someone made a dating profile with your photos</b><small>Bella, Holly, Daisy, Lauren, Simone</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🍦</i><span><b>3 friends, 3 tests. One of them is fake</b><small>Lucy, Naomi, Phoebe</small></span><u>›</u></button></li><li><button class="v" type="button"><i>🍿</i><span><b>One of them started a group chat without you</b><small>Olivia, Aaliyah, Molly, Abby, Grace</small></span><u>›</u></button></li><li><button class="v" type="button"><i>⛳</i><span><b>One of them is going on a date with your crush</b><small>Hannah, Mina, Frankie, Megan, Charlie</small></span><u>›</u></button></li><li><button class="v" type="button"><i>👻</i><span><b>One of them made your crush ghost you</b><small>Ellie, Bonnie, Georgia, Kenzie, Marisol</small></span><u>›</u></button></li><li><button class="v" type="button"><i>💌</i><span><b>One of them is texting your boyfriend</b><small>Poppy, Ivy, Layla, Amara, Quinn</small></span><u>›</u></button></li></ul>
+</section>
+<section id="one" hidden aria-live="polite"></section>
+<footer><a href="/" data-t="g">About the game</a> · <a href="/privacy.html" data-t="p">Privacy policy</a></footer>
+</main>
+<noscript><p class="none">Turn on JavaScript to see the answers.</p></noscript>
+<script src="/answers/a.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b560b2d637194ac2afe4c61e3baadccd"}'></script>
+</body>
+</html>
